@@ -26,9 +26,22 @@ const spaceMono = Space_Mono({
   display: "swap",
 });
 
+const SITE_TITLE = "Oskar Tang";
+const SITE_DESCRIPTION =
+  "On my way to enabling one person enterprises. Designing the agentic systems that let one person run an entire enterprise.";
+
 export const metadata: Metadata = {
-  title: "Oskar Tang — Portfolio",
-  description: "Personal portfolio of Oskar Tang.",
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
 };
 
 export default function RootLayout({

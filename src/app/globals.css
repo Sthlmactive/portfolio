@@ -17,6 +17,12 @@
   --island-clearance: calc(
     54px + 22px + 40px + env(safe-area-inset-bottom, 0px)
   );
+  /* Footprint of the fixed site header: its own vertical padding plus the
+     tallest thing in it (the 12px mono brand, ~17.8px line box; the hamburger
+     is 14px outer after its -8px margins). 74px at desktop, 50px at mobile.
+     The hero pads its top by this so the block optically centers between the
+     header and the bottom cue instead of centering under the header. */
+  --header-h: calc(clamp(16px, 3.2vw, 28px) * 2 + 18px);
 }
 
 @theme inline {
@@ -41,10 +47,50 @@ body {
 /* ---------- Hero layout ---------- */
 
 .hero {
+  /* Hero spacing scale — strict 4px grid. Mobile values here, desktop below.
+     Consumed as explicit margins/gaps so no default heading margin is relied on. */
+  --hero-gap-1: 16px; /* eyebrow  -> headline */
+  --hero-gap-2: 20px; /* headline -> subline  */
+  --hero-gap-3: 24px; /* subline  -> form     */
+
+  /* Page padding, named so padding-bottom can add the lift to it below. */
+  --hero-pad: clamp(20px, 3.2vw, 38px);
+  /* Extra bottom padding that shortens the centring band from the bottom,
+     pulling the centred block up by half this value. Mobile default. */
+  --hero-lift: calc(var(--header-h) * 0.4);
+
+  /* Shared column for subline + form so the two blocks sit on the same edges. */
+  --hero-col: 100%;
+  /* Tops the column up to a true 24px from the viewport edge, allowing for the
+     page padding the hero already applies (20px at mobile). Keeps the headline
+     on its original page padding, which its wrap depends on. */
+  --hero-col-pad: max(0px, 24px - var(--hero-pad));
+
+  /* One source of truth for the field metrics, so input and button cannot drift. */
+  --field-h: 3rem;
+  --field-radius: 10px;
+
   display: flex;
   flex-direction: column;
   min-height: 100svh;
-  padding: clamp(20px, 3.2vw, 38px);
+  padding: var(--hero-pad);
+  /* Not additive with the padding above: it replaces the top value so the
+     centring band runs exactly from the header's bottom edge to the cue. */
+  padding-top: var(--header-h);
+  /* Additive: page padding plus the lift. Shortening the band from below is
+     what raises the block, so the shift is --hero-lift / 2. */
+  padding-bottom: calc(var(--hero-pad) + var(--hero-lift));
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    --hero-gap-1: 24px;
+    --hero-gap-2: 28px;
+    --hero-gap-3: 36px;
+    --hero-lift: calc(var(--header-h) * 0.6);
+    --hero-col: 560px;
+    --hero-col-pad: 0px;
+  }
 }
 
 .hero-topbar {
@@ -65,10 +111,9 @@ body {
   align-items: center;
   justify-content: center;
   text-align: center;
-  /* Tight cluster: this gap sits between eyebrow→headline→CTA. Kept small so
-     the CTA reads as part of the headline cluster (its own margin-top adds the
-     rest of the headline→CTA spacing). */
-  gap: 0.5rem;
+  /* No shared gap: each step of the rhythm is an explicit --hero-gap-* margin
+     on the child below it, so the three intervals are tuned independently. */
+  gap: 0;
 }
 
 .hero-kicker {
@@ -83,37 +128,43 @@ body {
 }
 
 .hero-name {
-  margin: 0 auto;
+  margin: var(--hero-gap-1) auto 0;
   max-width: 20ch;
   font-family: var(--font-archivo), system-ui, sans-serif;
   font-weight: 900;
-  line-height: 1.1;
+  line-height: 0.95;
   letter-spacing: -0.01em;
   font-size: clamp(2rem, 4.4vw, 3.75rem);
   color: var(--bone);
+  /* Load-bearing at desktop: at 1100px the greedy break would fall after "one",
+     balance is what pulls it back to after "enabling". See the desktop block. */
   text-wrap: balance;
 }
 
 /* ---------- Hero email capture ---------- */
 
-/* No outer container — label above a centered input + button pair. */
+/* Shared 560px column at desktop: subline and form align on the same edges. */
 .hero-cta {
-  margin-top: 1.5rem;
+  margin-top: var(--hero-gap-2);
+  margin-inline: auto;
   width: 100%;
+  max-width: var(--hero-col);
+  padding-inline: var(--hero-col-pad);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1rem;
+  gap: var(--hero-gap-3);
 }
 
 /* Explicit body sans — NOT mono. Guards against any inherited mono/tracking. */
 .hero-cta-label {
-  max-width: 30rem;
+  /* Fills the shared column rather than setting its own width. */
+  max-width: 100%;
   margin: 0;
   font-family: var(--font-archivo), system-ui, sans-serif;
   font-size: 1rem;
   font-weight: 400;
-  line-height: 1.45;
+  line-height: 1.5;
   letter-spacing: normal;
   text-transform: none;
   color: rgba(255, 255, 255, 0.5);
@@ -121,21 +172,43 @@ body {
   text-wrap: balance;
 }
 
+/* Desktop widths: the composition nests instead of zigzagging.
+   Headline container 1100px (renders 744px at 1366px+), subline + form share a
+   560px column. text-wrap:balance keeps the headline break after "enabling"
+   even though 1100px is wide enough to fit "...enabling one" on line one. */
+@media (min-width: 1024px) {
+  .hero-name {
+    max-width: 1100px;
+  }
+
+  /* Input absorbs the slack; button stays at its intrinsic width. */
+  .hero-cta-input {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+  }
+
+  .hero-cta-btn {
+    flex: none;
+  }
+}
+
 .hero-cta-row {
   display: flex;
-  gap: 0.5rem;
+  width: 100%;
+  gap: 8px;
   align-items: stretch;
   justify-content: center;
 }
 
 /* Translucent input box */
 .hero-cta-input {
-  width: 20rem;
-  height: 3rem;
+  width: 100%;
+  height: var(--field-h);
   padding: 0 1rem;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 10px;
+  border-radius: var(--field-radius);
   color: var(--bone);
   font-family: var(--font-archivo), system-ui, sans-serif;
   font-size: 1rem;
@@ -159,11 +232,13 @@ body {
 
 /* Solid grey button beside the input (not bone/white) */
 .hero-cta-btn {
-  height: 3rem;
+  height: var(--field-h);
   padding: 0 1.5rem;
   background: rgba(255, 255, 255, 0.13);
-  border: none;
-  border-radius: 10px;
+  /* Transparent 1px border, not none: matches the input's border box exactly
+     so the two stay identical in height under any box-sizing. */
+  border: 1px solid transparent;
+  border-radius: var(--field-radius);
   color: var(--bone);
   font-family: var(--font-archivo), system-ui, sans-serif;
   font-size: 1rem;
@@ -188,7 +263,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 3rem;
+  min-height: var(--field-h);
   margin: 0;
   color: var(--bone);
   font-family: var(--font-archivo), system-ui, sans-serif;
@@ -204,18 +279,55 @@ body {
   text-align: center;
 }
 
-@media (max-width: 560px) {
+/* Below desktop the pair stacks full width. flex stays off here on purpose:
+   a flex-basis of 0 in a column would collapse the field heights to nothing. */
+@media (max-width: 1023.98px) {
   .hero-cta-row {
     flex-direction: column;
     width: 100%;
   }
 
-  .hero-cta-input {
+  .hero-cta-input,
+  .hero-cta-btn {
+    flex: none;
     width: 100%;
   }
+}
 
-  .hero-cta-btn {
-    width: 100%;
+/* ---- Phone only (< 640px). Nothing in here applies at 640px and above. ---- */
+@media (max-width: 639.98px) {
+  .hero {
+    --hero-gap-1: 12px;
+    /* Two lines need less air beneath them than three did. */
+    --hero-gap-2: 16px;
+    --hero-gap-3: 28px;
+    --field-h: 52px;
+    /* Squares the block against the screen edges. The bottom edge already
+       carries the page padding plus the ~16px cue line; the top carries the
+       header. The lift is the difference, so the two empty bands match.
+       Resolves to 14px at the phone header size (50 - 20 - 16). */
+    --hero-lift: calc(var(--header-h) - var(--hero-pad) - 16px);
+  }
+
+  .hero-name {
+    /* 23px — two lines breaking after "enabling" at every phone width except
+       320px, which takes three. Weight 800 and 1.1 leading open the block up:
+       three fused lines at 81px become two separated lines at 50.6px. */
+    font-size: clamp(1.4375rem, 4.4vw, 3.75rem);
+    font-weight: 800;
+    line-height: 1.1;
+    /* Guarantees clear space either side of the longest line wherever the
+       wrap lands. max-width carries it so the text column stays a true 20ch. */
+    padding-inline: 16px;
+    max-width: calc(20ch + 32px);
+  }
+
+  .hero-cta-label {
+    line-height: 1.45;
+  }
+
+  .hero-cta-row {
+    gap: 10px;
   }
 }
 

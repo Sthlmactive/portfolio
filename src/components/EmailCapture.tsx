@@ -33,8 +33,8 @@ export default function EmailCapture({ delay }: { delay: number }) {
   return (
     <div className="hero-cta fade-rise" style={style}>
       <p className="hero-cta-label">
-        You&apos;re one email signup away from the unfiltered version of
-        building companies at 21.
+        Designing the agentic systems that let one person run an entire
+        enterprise.
       </p>
 
       {status === "success" ? (
@@ -57,9 +57,9 @@ export default function EmailCapture({ delay }: { delay: number }) {
             className="hero-cta-btn"
             type="submit"
             disabled={status === "submitting"}
-            aria-label="Sign up"
+            aria-label="Follow along"
           >
-            {status === "submitting" ? "…" : "Sign up"}
+            {status === "submitting" ? "…" : "Follow along"}
           </button>
         </form>
       )}

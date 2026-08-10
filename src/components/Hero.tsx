@@ -17,7 +17,7 @@ export default function Hero() {
         </p>
 
         <h1 className="hero-name fade-rise" style={delay(0.95)}>
-          Building impact driven companies with a lot of cool people.
+          On my way to enabling one person enterprises.
         </h1>
 
         <EmailCapture delay={1.05} />
