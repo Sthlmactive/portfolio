@@ -22,12 +22,6 @@ export default function Hero() {
 
         <EmailCapture delay={1.05} />
       </div>
-
-      {/* Bottom cue */}
-      <footer className="hero-bottom fade-rise" style={delay(1.15)}>
-        <span className="swipe-bar" aria-hidden="true" />
-        <span>Selected work</span>
-      </footer>
     </section>
   );
 }

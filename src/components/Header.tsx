@@ -7,12 +7,13 @@ import { lockScroll, unlockScroll } from "@/lib/smoothScroll";
 
 // Static nav — rendered server-side so the links are always in the initial
 // HTML (crawler-visible). JS only toggles the open/closed state. Root-relative
-// hrefs so the section links work from the home page AND the /books page.
+// hrefs so every link resolves the same way from any page. The story sections
+// live on /story, so About is an anchor into that page.
 type NavLink = { label: string; href?: string; booking?: boolean };
 const LINKS: NavLink[] = [
-  { label: "Story", href: "/#story" },
+  { label: "Story", href: "/story" },
   { label: "Builds", href: "/builds" },
-  { label: "About", href: "/#about" },
+  { label: "About", href: "/story#about" },
   { label: "Books", href: "/books" },
   { label: "Contact", booking: true },
 ];
@@ -48,11 +49,11 @@ export default function Header() {
 
   const isActive = (link: NavLink) => {
     if (link.booking || !link.href) return false;
-    if (link.href === "/books") return pathname === "/books";
-    if (link.href.startsWith("/#")) {
-      return pathname === "/" && hash === link.href.slice(1);
-    }
-    return pathname === link.href;
+    const [path, anchor] = link.href.split("#");
+    // An anchor link is active only while that hash is the current one, so
+    // /story and /story#about never light up at the same time.
+    if (anchor) return pathname === path && hash === `#${anchor}`;
+    return pathname === path && !hash;
   };
 
   const close = () => setOpen(false);
