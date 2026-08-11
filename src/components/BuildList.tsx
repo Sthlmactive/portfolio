@@ -37,35 +37,80 @@ type Build = {
 
 const BUILDS: Build[] = [
   {
-    name: "Backing Nordics",
-    teaser: "AI procurement agent for Nordic SMEs.",
+    name: "BackingNordics",
+    teaser: "Finds suppliers, handles the buying, tracks every renewal.",
     description:
-      "An AI procurement agent for Nordic SMEs. Enterprise leverage without the enterprise.",
+      "An entire procurement department, run by AI. It finds the suppliers, handles the buying, and keeps track of every contract and when it renews. The companies using it pay nothing, because the suppliers pay for access instead. Live today with real customers and signed partners.",
     stack: ["NEXT.JS", "TYPESCRIPT", "POSTGRES", "LLM"],
     year: "2026",
     status: "LIVE",
     links: [{ label: "LIVE", href: "https://backingnordics.com" }],
   },
   {
-    name: "Echo AI",
-    teaser: "The voice to text AI that turns speech into clear, polished writing.",
+    name: "An AI marketing department",
+    teaser: "Plans campaigns, ships them, then grades itself.",
     description:
-      "I built Echo AI after spraining my wrist. A privacy first macOS dictation app: seamless speech to text that lets me create, code, message, and write entirely by voice, then polishes the result in my own style. It runs on Apple Intelligence on device rather than a paid API, so there are no cloud costs and nothing ever leaves my Mac.",
+      "Every day it searches for viral organic content, competitor news, and relevant new launches. It turns those market insights into campaigns, and then keeps watching them once they are live.",
+    stack: ["NEXT.JS", "TYPESCRIPT", "LLM"],
+    year: "2026",
+    status: "LIVE",
+    statusLabel: "LIVE / INTERNAL USE",
+    links: [],
+  },
+  {
+    name: "BackingNordics own CRM",
+    teaser: "Every contact, every stage, first hello to signed.",
+    description:
+      "Our own CRM, tracking every funnel from first glance to signed deal. It connects everywhere, so we can see exactly where people drop off at each step.",
+    stack: ["NEXT.JS", "SUPABASE", "MCP"],
+    year: "2026",
+    status: "LIVE",
+    statusLabel: "LIVE / INTERNAL USE",
+    links: [],
+  },
+  {
+    name: "An intelligent email inbox",
+    teaser: "Sorts the email, drafts the replies, briefs me each morning.",
+    description:
+      "Built into our email. Surfaces only what needs attention, drafts the replies in my voice every day, schedules the meetings, and handles the follow ups, so we spend less time managing email.",
+    stack: ["NEXT.JS", "GMAIL API", "LLM"],
+    year: "2026",
+    status: "LIVE",
+    statusLabel: "LIVE / INTERNAL USE",
+    links: [],
+  },
+  {
+    name: "AI GTM Engineer",
+    teaser: "Finds who is worth talking to, and how to reach them.",
+    description:
+      "Finds the signals, finds the right person to contact, finds the right contact details, then drafts the email using what that person has actually been doing for the last 90 days.",
+    stack: ["NEXT.JS", "PYTHON", "AUTOMATIONS"],
+    year: "2026",
+    status: "LIVE",
+    statusLabel: "LIVE / INTERNAL USE",
+    links: [],
+  },
+  {
+    name: "The voice to text AI",
+    teaser: "Talk and it writes. Nothing leaves the machine.",
+    description:
+      "Turns speech into clear, polished writing in every app on the Mac. Built on Apple Intelligence, so it runs on the machine.",
     stack: ["SWIFT", "SPEECHANALYZER", "FOUNDATIONMODELS", "AVAUDIOENGINE"],
     year: "2026",
-    status: "BUILDING",
+    status: "LIVE",
+    statusLabel: "LIVE / INTERNAL USE",
     links: [],
     repo: "private",
   },
   {
-    name: "GTM Engineer",
-    teaser: "AI sales, running on autopilot.",
+    name: "Sthlmactive",
+    teaser: "Profiles, events, intros, for builders under 30.",
     description:
-      "An AI sales platform that prospects, enriches, and runs outreach on autopilot from public market signals.",
-    stack: ["NEXT.JS", "PYTHON", "AUTOMATIONS"],
-    year: "2026",
-    status: "BUILDING",
-    links: [],
+      "A private network for founders under 30 in Stockholm. Profiles, events, and introductions, for people building something before anyone has heard of them.",
+    stack: ["NEXT.JS", "TAILWIND", "SUPABASE"],
+    year: "2024",
+    status: "LIVE",
+    links: [{ label: "LIVE", href: "https://sthlmactive.se" }],
   },
   {
     name: "Content.io",
@@ -79,14 +124,14 @@ const BUILDS: Build[] = [
     links: [],
   },
   {
-    name: "STHLM Active",
-    teaser: "A network for Sweden's founders under 30.",
+    name: "My boring game app",
+    teaser: "Seven games, two languages, shipped.",
     description:
-      "A network for Sweden's CEOs and founders under 30, where they meet, solve problems, and build together.",
-    stack: ["NEXT.JS", "TAILWIND", "SUPABASE"],
-    year: "2024",
+      "Didn't know what to do when I was bored, and there are no games on airplanes. So I put all the classic brain games in one boring app. Free, no ads, built for myself. Something to play at 30,000 feet and whenever else I have nothing to do.",
+    stack: ["SWIFT", "NEXT.JS"],
+    year: "2025",
     status: "LIVE",
-    links: [{ label: "LIVE", href: "https://sthlmactive.se" }],
+    links: [],
   },
 ];
 
