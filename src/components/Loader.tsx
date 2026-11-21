@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { site } from "@/content/site";
 
 // Timing: hold the curtain ~1.1s while "OSKAR TANG" rises, then wipe up
 // over ~1s. The hero's letter-reveal is triggered at the wipe moment via
@@ -51,9 +52,9 @@ export default function Loader() {
       aria-hidden="true"
     >
       <span className="loader-mask">
-        <span className="loader-line">Oskar Tang</span>
+        <span className="loader-line">{site.loader.line}</span>
       </span>
-      <span className="loader-foot">Portfolio · 2026</span>
+      <span className="loader-foot">{site.loader.foot}</span>
     </div>
   );
 }

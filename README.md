@@ -1,36 +1,74 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# oskartang.com
 
-## Getting Started
+The personal site of Oskar Tang: founder in Stockholm, building BackingNordics and running it as a one person enterprise. Built with Next.js (App Router), deployed on Vercel.
 
-First, run the development server:
+Pages: `/` (hero and email signup), `/story` (timeline and about), `/builds`, `/how-i-work`, `/books`. Machine readable: `/llms.txt`, `/sitemap.xml`, `/robots.txt`, JSON-LD in every page, and a share image per page.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Where the content lives
+
+All copy is in one file: **`src/content/site.ts`**.
+
+Components, `/llms.txt`, the structured data, the sitemap and the share images all read from it, so updating the site is a single file change. Page titles, descriptions and share image headlines are in `site.pages`.
+
+### Add a build
+
+Add an entry to the right group in `site.builds.groups` (`The AI company`, `Ventures` or `Tools`). Numbering continues across groups automatically.
+
+```ts
+{
+  name: "Project name",
+  teaser: "Short line, always visible.",
+  description: "Longer line, shown when the row opens.",
+  stack: ["NEXT.JS", "SUPABASE"], // first 4 are shown
+  year: "2026",
+  status: "LIVE", // "LIVE" | "BUILDING" | "ARCHIVED"
+  statusLabel: "LIVE / INTERNAL USE", // optional visible label
+  links: [{ label: "LIVE", href: "https://example.com" }], // or []
+  repo: "private", // optional, shows a PRIVATE label
+}
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+It appears on `/builds`, in `/llms.txt` and in the builds structured data.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Add a chapter
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Add an entry to `site.chapters` (newest first). The timeline rail adds a checkpoint for it by itself.
 
-## Learn More
+```ts
+{
+  index: "01 · 2027 → now",
+  lines: ["FIRST LINE", "SECOND LINE"], // the big name, one entry per line
+  desc: "What it is.",
+  proof: "Optional proof line under the description.",
+  status: "Live",
+  year: "2027", // shown on the rail
+  links: [{ label: "www.example.com", href: "https://example.com" }],
+}
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Copy rules
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+These apply to every visible string, including `/llms.txt` and the share images.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. No em dashes, no hyphens used as connectors, no underscores. Use commas, periods, colons or parentheses instead. Never use the words "deals" or "affiliate".
+2. No traction anywhere: no customer counts, revenue, ARR, user numbers or growth figures for any venture. The only figure allowed on the whole site is "over 10M SEK in sales generated".
+3. Never name the company where Oskar worked in sales. Never describe BackingNordics as free, supplier funded, or as having signed supplier partners. Never use the word "courses" about Cohortz.
 
-## Deploy on Vercel
+## Run it locally
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm install
+npm run dev
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Open http://localhost:3000.
+
+Production build and checks:
+
+```bash
+npm run lint
+npm run build
+npm run start
+```
+
+The email signup posts to `/api/subscribe`, which forwards to a Zapier webhook set in `ZAPIER_SUBSCRIBE_WEBHOOK_URL` (put it in `.env.local` for local testing). Everything else works without environment variables. Share images fetch the Archivo and Space Mono fonts from Google Fonts at build time, and fall back to a built in font if that fails.

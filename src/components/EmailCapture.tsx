@@ -1,12 +1,28 @@
 "use client";
 
 import { useState, type CSSProperties, type FormEvent } from "react";
+import { site } from "@/content/site";
 
-type DelayStyle = CSSProperties & { "--delay": string };
+const { hero } = site;
+
+type DelayStyle = CSSProperties & { "--delay": string; "--d": string };
 
 type Status = "idle" | "submitting" | "success" | "error";
 
-export default function EmailCapture({ delay }: { delay: number }) {
+// `className` picks the entrance: "hero-cta fade-rise" plays with the hero
+// on load, "hero-cta reveal" plays when its section scrolls into view.
+// `page` is sent along with the email so signups can be traced to a page.
+export default function EmailCapture({
+  delay,
+  label = hero.sub,
+  page,
+  className = "hero-cta fade-rise",
+}: {
+  delay: number;
+  label?: string;
+  page?: string;
+  className?: string;
+}) {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<Status>("idle");
 
@@ -19,7 +35,7 @@ export default function EmailCapture({ delay }: { delay: number }) {
       const res = await fetch("/api/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify(page ? { email, page } : { email }),
       });
       if (!res.ok) throw new Error("Request failed");
       setStatus("success");
@@ -28,18 +44,17 @@ export default function EmailCapture({ delay }: { delay: number }) {
     }
   }
 
-  const style = { "--delay": `${delay}s` } as DelayStyle;
+  const style = { "--delay": `${delay}s`, "--d": `${delay}s` } as DelayStyle;
 
   return (
-    <div className="hero-cta fade-rise" style={style}>
+    <div className={className} style={style}>
       <p className="hero-cta-label">
-        Designing the agentic systems that let one person run an entire
-        enterprise.
+        {label}
       </p>
 
       {status === "success" ? (
         <p className="hero-cta-success" role="status">
-          You&apos;re in.
+          {hero.success}
         </p>
       ) : (
         <form className="hero-cta-row" onSubmit={handleSubmit}>
@@ -48,7 +63,7 @@ export default function EmailCapture({ delay }: { delay: number }) {
             type="email"
             required
             aria-label="Email address"
-            placeholder="your@email.com"
+            placeholder={hero.placeholder}
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             disabled={status === "submitting"}
@@ -57,16 +72,16 @@ export default function EmailCapture({ delay }: { delay: number }) {
             className="hero-cta-btn"
             type="submit"
             disabled={status === "submitting"}
-            aria-label="Follow along"
+            aria-label={hero.button}
           >
-            {status === "submitting" ? "…" : "Follow along"}
+            {status === "submitting" ? "…" : hero.button}
           </button>
         </form>
       )}
 
       {status === "error" && (
         <p className="hero-cta-error" role="alert">
-          Something went wrong. Try again.
+          {hero.error}
         </p>
       )}
     </div>

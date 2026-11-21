@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import EmailCapture from "@/components/EmailCapture";
+import { site } from "@/content/site";
 
 type DelayStyle = CSSProperties & { "--delay": string };
 
@@ -13,11 +14,11 @@ export default function Hero() {
       {/* Center */}
       <div className="hero-center">
         <p className="hero-kicker fade-rise" style={delay(0.85)}>
-          Founder · Stockholm · 21
+          {site.hero.kicker}
         </p>
 
         <h1 className="hero-name fade-rise" style={delay(0.95)}>
-          On my way to enabling one person enterprises.
+          {site.hero.headline}
         </h1>
 
         <EmailCapture delay={1.05} />

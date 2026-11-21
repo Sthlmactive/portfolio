@@ -618,11 +618,23 @@ body {
   flex: none;
 }
 
+/* Proof line under the description: a quieter, firmer second voice. */
+.tl-proof {
+  margin: 0;
+  max-width: 40ch;
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-weight: 500;
+  font-size: clamp(14px, 1.35vw, 17px);
+  line-height: 1.5;
+  color: var(--bone);
+}
+
 /* Live link line — matches the eyebrow/status typography */
 .tl-link {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 8px;
+  gap: 10px 22px;
   margin: 0;
   font-family: var(--font-space-mono), ui-monospace, monospace;
   font-size: clamp(10px, 0.95vw, 12px);
@@ -777,6 +789,20 @@ body {
   font-family: var(--font-archivo), system-ui, sans-serif;
   font-size: clamp(13px, 1.3vw, 15px);
   line-height: 1.7;
+  color: rgba(242, 241, 236, 0.35);
+}
+
+/* Recognition: one quiet line per entry, same voice as the stack list. */
+.about-recognition {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-size: clamp(13px, 1.3vw, 15px);
+  line-height: 1.6;
   color: rgba(242, 241, 236, 0.35);
 }
 
@@ -1137,9 +1163,11 @@ html.hero-revealed .fade-rise {
 }
 
 .island-btn {
+  display: inline-block;
   appearance: none;
   border: 0;
   cursor: pointer;
+  text-decoration: none;
   padding: 11px 20px;
   border-radius: 999px;
   background: var(--bone);
@@ -1176,317 +1204,6 @@ html.hero-revealed .fade-rise {
   }
   .island-status-text {
     display: none;
-  }
-}
-
-/* ===================== Booking modal ===================== */
-
-.booking-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  background: rgba(5, 5, 7, 0.6);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition:
-    opacity 0.3s ease,
-    visibility 0s linear 0.3s;
-}
-
-.booking-overlay.is-open {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  transition:
-    opacity 0.3s ease,
-    visibility 0s;
-}
-
-.booking-card {
-  position: relative;
-  width: 100%;
-  max-width: 460px;
-  max-height: 92vh;
-  overflow: auto;
-  padding: clamp(24px, 4vw, 38px);
-  border-radius: 18px;
-  border: 1px solid var(--hairline);
-  background: var(--panel);
-  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6);
-  transform: translateY(22px) scale(0.985);
-  transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
-}
-
-.booking-overlay.is-open .booking-card {
-  transform: translateY(0) scale(1);
-}
-
-.booking-close {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  border: 1px solid var(--hairline);
-  background: transparent;
-  color: var(--muted);
-  cursor: pointer;
-  transition:
-    color 0.2s ease,
-    border-color 0.2s ease,
-    background 0.2s ease;
-}
-
-.booking-close:hover {
-  color: var(--bone);
-  border-color: rgba(242, 241, 236, 0.3);
-  background: rgba(242, 241, 236, 0.04);
-}
-
-.booking-kicker {
-  margin: 0 0 14px;
-  font-family: var(--font-space-mono), ui-monospace, monospace;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.34em;
-  color: var(--muted);
-}
-
-.booking-title {
-  margin: 0;
-  font-family: var(--font-archivo), system-ui, sans-serif;
-  font-weight: 900;
-  text-transform: uppercase;
-  line-height: 0.95;
-  letter-spacing: -0.02em;
-  font-size: clamp(2rem, 6vw, 3rem);
-  color: var(--bone);
-}
-
-.booking-sub {
-  margin: 12px 0 0;
-  max-width: 42ch;
-  font-family: var(--font-archivo), system-ui, sans-serif;
-  font-size: 15px;
-  line-height: 1.55;
-  color: var(--line-text);
-}
-
-.booking-form {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  margin-top: 26px;
-}
-
-.booking-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-}
-
-.booking-field {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-
-.booking-field label,
-.booking-grouplabel {
-  font-family: var(--font-space-mono), ui-monospace, monospace;
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--muted);
-}
-
-.booking-field label span {
-  color: var(--bone);
-}
-
-/* "I'm reaching out as" segmented radiogroup */
-.booking-segment {
-  display: flex;
-  gap: 8px;
-}
-
-.booking-pill {
-  flex: 1;
-  appearance: none;
-  cursor: pointer;
-  padding: 11px 8px;
-  border-radius: 10px;
-  border: 1px solid var(--hairline);
-  background: transparent;
-  color: var(--muted);
-  font-family: var(--font-space-mono), ui-monospace, monospace;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  white-space: nowrap;
-  transition:
-    color 0.2s ease,
-    background 0.2s ease,
-    border-color 0.2s ease;
-}
-
-.booking-pill:hover {
-  color: var(--bone);
-  border-color: rgba(242, 241, 236, 0.3);
-}
-
-.booking-pill.is-selected {
-  background: var(--bone);
-  color: var(--ink);
-  border-color: var(--bone);
-}
-
-.booking-pill:focus-visible {
-  outline: 2px solid var(--bone);
-  outline-offset: 2px;
-}
-
-.booking-field input,
-.booking-field textarea {
-  width: 100%;
-  appearance: none;
-  font-family: var(--font-archivo), system-ui, sans-serif;
-  font-size: 15px;
-  color: var(--bone);
-  background: rgba(242, 241, 236, 0.04);
-  border: 1px solid var(--hairline);
-  border-radius: 10px;
-  padding: 12px 14px;
-  transition:
-    border-color 0.2s ease,
-    background 0.2s ease;
-}
-
-.booking-field textarea {
-  resize: vertical;
-  min-height: 84px;
-}
-
-.booking-field input::placeholder,
-.booking-field textarea::placeholder {
-  color: var(--muted);
-}
-
-.booking-field input:focus,
-.booking-field textarea:focus {
-  outline: none;
-  border-color: rgba(242, 241, 236, 0.35);
-  background: rgba(242, 241, 236, 0.07);
-}
-
-/* Visually-hidden honeypot */
-.booking-hp {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-.booking-error {
-  margin: 0;
-  font-family: var(--font-space-mono), ui-monospace, monospace;
-  font-size: 11px;
-  letter-spacing: 0.04em;
-  color: #e7b4b0;
-}
-
-.booking-submit {
-  appearance: none;
-  border: 0;
-  cursor: pointer;
-  width: 100%;
-  margin-top: 4px;
-  padding: 14px 20px;
-  border-radius: 12px;
-  background: var(--bone);
-  color: var(--ink);
-  font-family: var(--font-space-mono), ui-monospace, monospace;
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  transition:
-    transform 0.2s cubic-bezier(0.19, 1, 0.22, 1),
-    opacity 0.2s ease;
-}
-
-.booking-submit:hover:not(:disabled) {
-  transform: translateY(-1px);
-}
-
-.booking-submit:disabled {
-  opacity: 0.6;
-  cursor: default;
-}
-
-/* Success view */
-.booking-success {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: 18px 0 6px;
-  gap: 14px;
-}
-
-.booking-check {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 58px;
-  height: 58px;
-  border-radius: 50%;
-  border: 1px solid rgba(242, 241, 236, 0.3);
-  color: var(--bone);
-}
-
-.booking-success .booking-title {
-  font-size: clamp(1.6rem, 5vw, 2.2rem);
-}
-
-.booking-success .booking-sub {
-  margin-top: 0;
-}
-
-@media (max-width: 460px) {
-  .booking-row {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .island {
-    animation: none;
-  }
-  .island-dot {
-    animation: none;
-  }
-  .island-btn,
-  .booking-submit,
-  .booking-card,
-  .booking-overlay {
-    transition: none;
-  }
-  .booking-card {
-    transform: none;
   }
 }
 
@@ -1868,6 +1585,23 @@ html.hero-revealed .fade-rise {
   color: var(--line-text);
 }
 
+/* ---- Groups: a mono label over each ruled list ---- */
+.build-groups {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(48px, 8vw, 96px);
+}
+
+.build-group-label {
+  margin: 0 0 clamp(14px, 2vw, 22px);
+  font-family: var(--font-space-mono), ui-monospace, monospace;
+  font-size: clamp(10px, 1vw, 12px);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.34em;
+  color: var(--muted);
+}
+
 /* ---- Editorial index list ---- */
 .build-list {
   margin: 0;
@@ -2184,6 +1918,585 @@ html.hero-revealed .fade-rise {
   .build-index,
   .build-arrow,
   .build-reveal {
+    transition: none;
+  }
+}
+
+/* ===================== How I work ===================== */
+
+.hiw {
+  --hiw-ease: cubic-bezier(0.19, 1, 0.22, 1);
+  /* Connector lines between agents. */
+  --rail: rgba(242, 241, 236, 0.26);
+}
+
+/* ---- Top: eyebrow, line, switch, count ---- */
+.hiw-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(18px, 2.6vw, 28px);
+  padding: calc(var(--header-h) + clamp(40px, 8vw, 96px)) 24px
+    clamp(40px, 6vw, 72px);
+  text-align: center;
+}
+
+.hiw-headline {
+  margin: 0;
+  max-width: 16ch;
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  font-size: clamp(2rem, 6.4vw, 5rem);
+  color: var(--bone);
+  text-wrap: balance;
+}
+
+/* Two option switch; the bone pill slides under the chosen company. */
+.agent-switch {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: clamp(6px, 1vw, 12px);
+  padding: 4px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  background: rgba(242, 241, 236, 0.03);
+}
+
+.agent-switch::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  border-radius: 999px;
+  background: var(--bone);
+  transition: transform 0.5s var(--hiw-ease);
+}
+
+.agent-switch[data-side="back"]::before {
+  transform: translateX(100%);
+}
+
+.agent-switch button {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 12px clamp(14px, 2vw, 22px);
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font-family: var(--font-space-mono), ui-monospace, monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.agent-switch button:hover {
+  color: var(--bone);
+}
+
+.agent-switch button[aria-pressed="true"] {
+  color: var(--ink);
+}
+
+.agent-switch button:focus-visible {
+  outline: 2px solid var(--bone);
+  outline-offset: 3px;
+}
+
+.agent-count {
+  margin: 0;
+  font-family: var(--font-space-mono), ui-monospace, monospace;
+  font-size: clamp(10px, 0.95vw, 12px);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+/* ---- The card: two faces stacked in one grid cell ---- */
+/* Same content width as the builds list: full width minus the page gutter. */
+.flip {
+  display: grid;
+  padding: 0 clamp(24px, 6vw, 110px) clamp(64px, 10vw, 120px);
+  perspective: 2400px;
+}
+
+.flip-face {
+  grid-area: 1 / 1;
+  min-width: 0;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transition: transform 0.9s var(--hiw-ease);
+}
+
+.flip[data-side="front"] .flip-face--back {
+  transform: rotateY(180deg);
+}
+
+.flip[data-side="back"] .flip-face--front {
+  transform: rotateY(-180deg);
+}
+
+.flip[data-side="front"] .flip-face--front,
+.flip[data-side="back"] .flip-face--back {
+  transform: rotateY(0deg);
+}
+
+/* Once the turn is done, the far side leaves the layout (still in the HTML). */
+.flip[data-settled][data-side="front"] .flip-face--back,
+.flip[data-settled][data-side="back"] .flip-face--front {
+  display: none;
+}
+
+.flip[data-settled] .flip-face {
+  transform: none;
+}
+
+.tree-caption {
+  margin: clamp(32px, 5vw, 56px) auto 0;
+  max-width: 44ch;
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-size: clamp(15px, 1.5vw, 18px);
+  line-height: 1.55;
+  color: var(--line-text);
+  text-align: center;
+}
+
+/* ---- Tree ----
+   Phone first: an indented list with rail lines down the left, every level
+   open. From 1100px, where five columns fit every label on at most two
+   lines: the company on top, agents in a row, sub agents stacked under each
+   agent. */
+.tree,
+.tree-kids {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tree {
+  /* Where a rail meets a node: the middle of its first text line. */
+  --stub-y: 20px;
+  --indent: 14px;
+  --arm: 18px;
+  --gap: 8px;
+  --drop: 44px;
+  --col-gap: 16px;
+}
+
+.tree-kids {
+  margin-left: var(--indent);
+  padding-top: var(--gap);
+}
+
+.tree-kids > li {
+  position: relative;
+  padding-left: var(--arm);
+  padding-bottom: var(--gap);
+}
+
+.tree-kids > li:last-child {
+  padding-bottom: 0;
+}
+
+/* Rail down the left, and an arm across into each node. Both draw in. */
+.tree-kids > li::before,
+.tree-kids > li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  background: var(--rail);
+  transition: transform 0.5s var(--hiw-ease);
+  transition-delay: calc(var(--depth, 0) * 0.28s + var(--i, 0) * 0.04s);
+}
+
+.tree-kids > li::before {
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  transform-origin: top;
+  transform: scaleY(0);
+}
+
+.tree-kids > li:first-child::before {
+  top: calc(var(--gap) * -1);
+}
+
+.tree-kids > li:last-child::before {
+  bottom: auto;
+  height: var(--stub-y);
+}
+
+.tree-kids > li:first-child:last-child::before {
+  height: calc(var(--stub-y) + var(--gap));
+}
+
+.tree-kids > li::after {
+  top: var(--stub-y);
+  /* Runs exactly to the box's left edge and stops there. */
+  width: var(--arm);
+  height: 1px;
+  transform-origin: left;
+  transform: scaleX(0);
+  transition-delay: calc(var(--depth, 0) * 0.28s + var(--i, 0) * 0.04s + 0.15s);
+}
+
+.is-drawn .tree-kids > li::before,
+.is-drawn .tree-kids > li::after {
+  transform: none;
+}
+
+/* ---- Nodes ---- */
+.tree-node {
+  position: relative;
+  /* Above the connector lines, so a line can never run across a label. */
+  z-index: 1;
+  min-width: 0;
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  background: var(--panel);
+  transition: border-color 0.25s ease;
+}
+
+.tree-node--root {
+  border-color: rgba(242, 241, 236, 0.45);
+}
+
+.tree-node[data-open] {
+  border-color: rgba(242, 241, 236, 0.6);
+}
+
+.tree-node-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  width: 100%;
+  min-height: 40px;
+  margin: 0;
+  padding: 10px 12px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tree-node-head:focus-visible {
+  outline: 2px solid var(--bone);
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+
+.tree-node-name,
+.tree-node-role {
+  /* Wrap between words only, never inside one. */
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: manual;
+}
+
+.tree-node-name {
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--line-text);
+}
+
+.tree-node--agent .tree-node-name {
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--bone);
+}
+
+.tree-node--root .tree-node-name {
+  font-weight: 900;
+  font-size: 17px;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  color: var(--bone);
+}
+
+.tree-node-role {
+  font-family: var(--font-space-mono), ui-monospace, monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* Description: opens inline on phones (grid rows 0fr -> 1fr). */
+.tree-desc {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.4s var(--hiw-ease),
+    opacity 0.3s ease;
+}
+
+.tree-desc-inner {
+  overflow: hidden;
+  min-height: 0;
+  margin: 0;
+  padding: 0 12px;
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--line-text);
+}
+
+.tree-desc-inner::after {
+  content: "";
+  display: block;
+  height: 10px;
+}
+
+.tree-node[data-open] .tree-desc {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+/* Full name (e.g. "Market scan agent") above the line, when the box shows a
+   shortened label. */
+.tree-desc-name {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--font-space-mono), ui-monospace, monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+/* ---- Desktop tree ---- */
+@media (min-width: 1100px) {
+  .tree {
+    --stub-y: 19px;
+  }
+
+  /* A node whose children spread out sits centered above them. */
+  .tree-node--hub {
+    max-width: 340px;
+    margin-inline: auto;
+  }
+
+  .tree-node--root .tree-node-head,
+  .tree-node--hub .tree-node-head {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .tree-node-head {
+    min-height: 0;
+    padding: 9px 12px;
+  }
+
+  .tree-node--agent .tree-node-head {
+    padding: 11px 12px;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .tree-node--hub .tree-node-head {
+    align-items: center;
+  }
+
+  .tree-node-name {
+    font-size: 14px;
+  }
+
+  .tree-node--agent .tree-node-name {
+    font-size: 17px;
+    white-space: nowrap;
+  }
+
+  .tree-node--root .tree-node-name {
+    font-size: 20px;
+  }
+
+  /* Row: a stem down from the parent, a bar across, a drop into each child. */
+  .tree-kids--row {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    gap: 0 var(--col-gap);
+    margin-left: 0;
+    padding-top: var(--drop);
+  }
+
+  .tree-kids--row::before,
+  .tree-kids--row::after {
+    content: "";
+    position: absolute;
+    background: var(--rail);
+    transition: transform 0.55s var(--hiw-ease);
+    transition-delay: calc(var(--depth, 0) * 0.28s);
+  }
+
+  /* Stem */
+  .tree-kids--row::after {
+    top: 0;
+    left: 50%;
+    width: 1px;
+    height: calc(var(--drop) / 2);
+    transform-origin: top;
+    transform: scaleY(0);
+  }
+
+  /* Bar across the children's centers */
+  .tree-kids--row::before {
+    top: calc(var(--drop) / 2);
+    left: calc((100% - (var(--n) - 1) * var(--col-gap)) / (2 * var(--n)));
+    right: calc((100% - (var(--n) - 1) * var(--col-gap)) / (2 * var(--n)));
+    height: 1px;
+    transform: scaleX(0);
+    transition-delay: calc(var(--depth, 0) * 0.28s + 0.12s);
+  }
+
+  .is-drawn .tree-kids--row::before,
+  .is-drawn .tree-kids--row::after {
+    transform: none;
+  }
+
+  .tree-kids.tree-kids--row > li:nth-child(n) {
+    padding: 0;
+  }
+
+  /* Drop from the bar into each child's top center. */
+  .tree-kids.tree-kids--row > li:nth-child(n)::before {
+    top: calc(var(--drop) / -2);
+    bottom: auto;
+    left: 50%;
+    height: calc(var(--drop) / 2);
+    transition-delay: calc(var(--depth, 0) * 0.28s + 0.2s);
+  }
+
+  .tree-kids.tree-kids--row > li:nth-child(n)::after {
+    display: none;
+  }
+
+  /* Description: a small panel under the node, never a page jump. */
+  .tree-node:hover,
+  .tree-node[data-open],
+  .tree-node:has(.tree-node-head:focus-visible) {
+    z-index: 20;
+  }
+
+  .tree-desc {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    z-index: 20;
+    display: block;
+    visibility: hidden;
+    transform: translateY(-4px);
+    pointer-events: none;
+    transition:
+      opacity 0.2s ease,
+      transform 0.25s var(--hiw-ease),
+      visibility 0s linear 0.25s;
+  }
+
+  .tree-desc-inner {
+    overflow: visible;
+    padding: 10px 12px;
+    border: 1px solid rgba(242, 241, 236, 0.22);
+    border-radius: 8px;
+    background: #1b1c22;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+    font-size: 13px;
+    text-align: left;
+  }
+
+  .tree-desc-inner::after {
+    display: none;
+  }
+
+  .tree-node[data-open] .tree-desc,
+  .tree-node:has(.tree-node-head:focus-visible) .tree-desc {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition-delay: 0s;
+  }
+}
+
+@media (min-width: 1100px) and (hover: hover) {
+  .tree-node:hover {
+    border-color: rgba(242, 241, 236, 0.6);
+  }
+
+  .tree-node:hover .tree-desc {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition-delay: 0s;
+  }
+}
+
+/* ---- Close: headline + signup ---- */
+.hiw-close {
+  flex-direction: column;
+  /* The hero signup reads these; values match the desktop hero. */
+  --hero-gap-2: clamp(28px, 4vw, 44px);
+  --hero-gap-3: 20px;
+  --hero-col: 560px;
+  --hero-col-pad: 0px;
+  --field-h: 3rem;
+  --field-radius: 10px;
+  padding-bottom: max(clamp(30px, 6vw, 110px), var(--island-clearance));
+}
+
+@media (max-width: 639.98px) {
+  .hiw-close {
+    --field-h: 52px;
+    padding-bottom: calc(var(--island-clearance) + 32px);
+  }
+
+  .hiw-headline {
+    font-size: clamp(1.9rem, 9vw, 3rem);
+  }
+}
+
+/* ---- Reduced motion: crossfade instead of a turn, lines already drawn ---- */
+@media (prefers-reduced-motion: reduce) {
+  .flip-face,
+  .flip[data-side] .flip-face {
+    transform: none;
+    -webkit-backface-visibility: visible;
+    backface-visibility: visible;
+    transition: opacity 0.45s ease;
+  }
+
+  .flip[data-side="front"] .flip-face--back,
+  .flip[data-side="back"] .flip-face--front {
+    opacity: 0;
+  }
+
+  .tree-kids > li::before,
+  .tree-kids > li::after,
+  .tree-kids--row::before,
+  .tree-kids--row::after {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .agent-switch::before,
+  .tree-desc {
     transition: none;
   }
 }

@@ -6,6 +6,9 @@ import Loader from "@/components/Loader";
 import Header from "@/components/Header";
 import FloatingIsland from "@/components/FloatingIsland";
 import { Analytics } from "@vercel/analytics/next";
+import JsonLd from "@/components/JsonLd";
+import { absoluteUrl, site } from "@/content/site";
+import { pageMetadata } from "@/lib/metadata";
 
 // Runs before first paint: skip the loader (and reveal the hero immediately)
 // when it has already played this session, or when reduced motion is preferred.
@@ -26,23 +29,65 @@ const spaceMono = Space_Mono({
   display: "swap",
 });
 
-const SITE_TITLE = "Oskar Tang";
-const SITE_DESCRIPTION =
-  "On my way to enabling one person enterprises. Designing the agentic systems that let one person run an entire enterprise.";
-
 export const metadata: Metadata = {
-  title: SITE_TITLE,
-  description: SITE_DESCRIPTION,
-  openGraph: {
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-  },
+  metadataBase: new URL(site.url),
+  ...pageMetadata(site.pages.home, { canonical: false }),
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
 };
+
+// Person + WebSite structured data, generated from the content file.
+const personId = absoluteUrl("/#person");
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": personId,
+      name: site.name,
+      url: site.url,
+      jobTitle: site.jobTitle,
+      description: site.pages.home.description,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: site.location.city,
+        addressCountry: site.location.countryCode,
+      },
+      worksFor: site.organizations.map((org) => ({
+        "@id": `${org.url}/#organization`,
+      })),
+      sameAs: [site.links.linkedin, site.links.instagram],
+      award: site.about.recognition,
+      knowsAbout: site.knowsAbout,
+    },
+    ...site.organizations.map((org) => ({
+      "@type": "Organization",
+      "@id": `${org.url}/#organization`,
+      name: org.name,
+      url: org.url,
+      founder: { "@id": personId },
+    })),
+    {
+      "@type": "WebSite",
+      "@id": absoluteUrl("/#website"),
+      name: site.name,
+      url: site.url,
+      inLanguage: "en",
+      author: { "@id": personId },
+      publisher: { "@id": personId },
+    },
+  ],
+};
+
+// Without JavaScript nothing scroll reveals, so show every animated element in
+// its final state. Crawlers get the same text either way: it is all in the HTML.
+const noscriptCss = [
+  ".loader{display:none!important}",
+  ".letter,.fade-rise{animation-play-state:running!important}",
+  ".fade-rise,.reveal,.build-row,.book-row{opacity:1!important;transform:none!important}",
+  ".tl-line{transform:none!important}",
+  ".tree-kids>li::before,.tree-kids>li::after,.tree-kids::before,.tree-kids::after{transform:none!important}",
+].join("");
 
 export default function RootLayout({
   children,
@@ -57,8 +102,9 @@ export default function RootLayout({
     >
       <body className="min-h-full">
         <script dangerouslySetInnerHTML={{ __html: noFlashScript }} />
+        <JsonLd data={structuredData} />
         <noscript>
-          <style>{`.loader{display:none!important}.letter,.fade-rise{animation-play-state:running!important}`}</style>
+          <style>{noscriptCss}</style>
         </noscript>
         <Loader />
         <SmoothScroll />

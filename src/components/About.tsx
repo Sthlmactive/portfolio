@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type CSSProperties } from "react";
+import { site } from "@/content/site";
 
 // lucide-react dropped brand/logo icons (Instagram, LinkedIn, …) for trademark
 // reasons, so these are inline monochrome glyphs. They draw with currentColor,
@@ -50,34 +51,7 @@ function LinkedinIcon() {
 type DelayVar = CSSProperties & { "--d"?: string };
 const d = (seconds: number): DelayVar => ({ "--d": `${seconds}s` });
 
-const HEADLINE_LINES = ["Building,", "from Stockholm."];
-
-const PARAGRAPHS = [
-  "I'm 21. I've been freelancing since 17. Websites, automations, whatever needed building. A sales job taught me how to close, and how much companies overpay along the way. Then I started Sthlmactive, my network for CEOs under 30. Everywhere I looked, the same problem: companies overpaying on procurement, with no one handling it.",
-  "So I built BackingNordics to fix it. Everything since has been in service of that. Early, fast, still figuring it out.",
-];
-
-const META = "Stockholm · Founder";
-
-const STACK = [
-  "Claude Code",
-  "Codex",
-  "Cursor",
-  "Zapier",
-  "Apify",
-  "Sentry",
-  "Supabase",
-  "Vercel",
-  "Next.js",
-  "Make",
-  "Loops",
-  "Seedance",
-  "Wispr Flow",
-  "Claude",
-  "ElevenLabs",
-  "Canva",
-  "and more",
-];
+const { about } = site;
 
 export default function About() {
   const ref = useRef<HTMLElement>(null);
@@ -105,11 +79,11 @@ export default function About() {
   return (
     <section id="about" className="about" aria-label="About" ref={ref}>
       <p className="about-eyebrow reveal" style={d(0.22)}>
-        About
+        {about.eyebrow}
       </p>
 
       <h2 className="about-headline">
-        {HEADLINE_LINES.map((line, i) => (
+        {about.headline.map((line, i) => (
           <span className="tl-mask" key={i}>
             <span className="tl-line" style={d(i * 0.09)}>
               {line}
@@ -119,7 +93,7 @@ export default function About() {
       </h2>
 
       <div className="about-body">
-        {PARAGRAPHS.map((p, i) => (
+        {about.paragraphs.map((p, i) => (
           <p className="about-p reveal" key={i} style={d(0.32 + i * 0.12)}>
             {p}
           </p>
@@ -127,16 +101,25 @@ export default function About() {
       </div>
 
       <div className="about-stack reveal" style={d(0.56)}>
-        <p className="about-stack-label">Stack for building</p>
-        <p className="about-stack-list">{STACK.join(" · ")}</p>
+        <p className="about-stack-label">{about.stackLabel}</p>
+        <p className="about-stack-list">{about.stack.join(" · ")}</p>
       </div>
 
       <div className="about-stack reveal" style={d(0.62)}>
-        <p className="about-stack-label">Connect</p>
+        <p className="about-stack-label">{about.recognitionLabel}</p>
+        <ul className="about-recognition">
+          {about.recognition.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="about-stack reveal" style={d(0.68)}>
+        <p className="about-stack-label">{about.connectLabel}</p>
         <div className="about-connect-row">
           <a
             className="connect-chip"
-            href="https://www.instagram.com/tang.oskar/"
+            href={site.links.instagram}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -145,7 +128,7 @@ export default function About() {
           </a>
           <a
             className="connect-chip"
-            href="https://www.linkedin.com/in/oskar-tang-662743273/"
+            href={site.links.linkedin}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -155,8 +138,8 @@ export default function About() {
         </div>
       </div>
 
-      <p className="about-meta reveal" style={d(0.74)}>
-        {META}
+      <p className="about-meta reveal" style={d(0.8)}>
+        {about.meta}
       </p>
     </section>
   );

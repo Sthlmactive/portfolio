@@ -4,19 +4,15 @@ import { useEffect, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { lockScroll, unlockScroll } from "@/lib/smoothScroll";
+import { site } from "@/content/site";
 
-// Static nav — rendered server-side so the links are always in the initial
-// HTML (crawler-visible). JS only toggles the open/closed state. Root-relative
+// Static nav, rendered server side so the links are always in the initial
+// HTML (crawler visible). JS only toggles the open/closed state. Root relative
 // hrefs so every link resolves the same way from any page. The story sections
-// live on /story, so About is an anchor into that page.
-type NavLink = { label: string; href?: string; booking?: boolean };
-const LINKS: NavLink[] = [
-  { label: "Story", href: "/story" },
-  { label: "Builds", href: "/builds" },
-  { label: "About", href: "/story#about" },
-  { label: "Books", href: "/books" },
-  { label: "Contact", booking: true },
-];
+// live on /story, so About is an anchor into that page. Contact opens the
+// booking page in a new tab.
+type NavLink = (typeof site.nav)[number];
+const LINKS = site.nav;
 
 type IndexVar = CSSProperties & { "--i"?: number };
 
@@ -48,7 +44,7 @@ export default function Header() {
   }, [open]);
 
   const isActive = (link: NavLink) => {
-    if (link.booking || !link.href) return false;
+    if (link.external) return false;
     const [path, anchor] = link.href.split("#");
     // An anchor link is active only while that hash is the current one, so
     // /story and /story#about never light up at the same time.
@@ -87,22 +83,19 @@ export default function Header() {
                 key={link.label}
                 style={{ "--i": i } as IndexVar}
               >
-                {link.booking ? (
-                  <button
-                    type="button"
+                {link.external ? (
+                  <a
+                    href={link.href}
                     className="nav-link"
-                    onClick={() => {
-                      close();
-                      window.dispatchEvent(
-                        new CustomEvent("oskar:open-booking"),
-                      );
-                    }}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={close}
                   >
                     {inner}
-                  </button>
+                  </a>
                 ) : (
                   <Link
-                    href={link.href!}
+                    href={link.href}
                     className={`nav-link${active ? " is-active" : ""}`}
                     aria-current={active ? "page" : undefined}
                     onClick={close}

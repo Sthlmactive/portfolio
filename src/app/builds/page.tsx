@@ -1,33 +1,39 @@
-import type { Metadata } from "next";
 import BuildList from "@/components/BuildList";
+import JsonLd from "@/components/JsonLd";
+import { absoluteUrl, allBuilds, site } from "@/content/site";
+import { pageMetadata } from "@/lib/metadata";
 
-const PAGE_TITLE = "Builds · Oskar Tang";
-const PAGE_DESCRIPTION =
-  "The systems I have built so one person can run an entire enterprise.";
+export const metadata = pageMetadata(site.pages.builds);
 
-export const metadata: Metadata = {
-  title: PAGE_TITLE,
-  description: PAGE_DESCRIPTION,
-  openGraph: {
-    title: PAGE_TITLE,
-    description: PAGE_DESCRIPTION,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: PAGE_TITLE,
-    description: PAGE_DESCRIPTION,
-  },
+const itemList = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Builds by Oskar Tang",
+  url: absoluteUrl(site.pages.builds.path),
+  numberOfItems: allBuilds.length,
+  itemListElement: allBuilds.map((build, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    item: {
+      "@type": "CreativeWork",
+      name: build.name,
+      description: build.description,
+      dateCreated: build.year,
+      creator: { "@id": absoluteUrl("/#person") },
+      ...(build.links[0] ? { url: build.links[0].href } : {}),
+    },
+  })),
 };
 
 export default function BuildsPage() {
+  const { builds } = site;
   return (
     <main className="builds">
+      <JsonLd data={itemList} />
       <header className="builds-head">
-        <p className="builds-eyebrow">Selected work</p>
-        <h1 className="builds-title">Builds</h1>
-        <p className="builds-sub">
-          Products, tools, and experiments. Shipped and in progress.
-        </p>
+        <p className="builds-eyebrow">{builds.eyebrow}</p>
+        <h1 className="builds-title">{builds.title}</h1>
+        <p className="builds-sub">{builds.sub}</p>
       </header>
 
       <BuildList />
