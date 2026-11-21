@@ -122,7 +122,7 @@ export default function Timeline() {
       {/* Intro */}
       <div className="story-intro" ref={introRef}>
         <p className="story-eyebrow">The story so far</p>
-        <h2 className="story-headline">
+        <h1 className="story-headline">
           {site.story.headline.map((line, i) => (
             <span className="tl-mask" key={i}>
               <span className="tl-line" style={d(i * 0.09)}>
@@ -130,7 +130,7 @@ export default function Timeline() {
               </span>
             </span>
           ))}
-        </h2>
+        </h1>
         <div className="story-scroll">
           <span className="swipe-bar" aria-hidden="true" />
           <span>{site.story.scroll}</span>

@@ -95,7 +95,7 @@ export const site = {
   links: {
     booking: BOOKING_URL,
     instagram: "https://www.instagram.com/tang.oskar/",
-    linkedin: "https://www.linkedin.com/in/oskar-tang-662743273/",
+    linkedin: "https://www.linkedin.com/in/oskar-tang-662743273",
   },
 
   organizations: [
@@ -137,7 +137,8 @@ export const site = {
     story: {
       path: "/story",
       title: "Story · Oskar Tang",
-      description: "The work, the roadmap, and what I am building.",
+      description:
+        "How Oskar Tang went from freelancing at 17 to over 10M SEK in sales, founding Sthlmactive at 20 and building BackingNordics in Stockholm.",
       ogHeadline: "Freelanced. Sold. Built. Now scaling.",
     },
     builds: {
@@ -157,7 +158,8 @@ export const site = {
     books: {
       path: "/books",
       title: "Books · Oskar Tang",
-      description: "Some books I have read.",
+      description:
+        "The books that shaped how Oskar Tang thinks about building companies, selling, money and leading, from Zero to One to Thinking in Systems.",
       ogHeadline: "Books",
     },
   } satisfies Record<string, PageMeta>,
@@ -179,7 +181,7 @@ export const site = {
       status: "Live in production",
       year: "2026",
       links: [
-        { label: "www.backingnordics.com", href: "https://www.backingnordics.com" },
+        { label: "backingnordics.com", href: "https://backingnordics.com" },
         {
           label: "Book a meeting",
           href: "https://book.oskartang.com/get-to-know-backingnordics",
@@ -353,7 +355,7 @@ export const site = {
             stack: ["NEXT.JS", "SUPABASE", "STRIPE"],
             year: "2026",
             status: "LIVE",
-            links: [{ label: "LIVE", href: "https://cohortz.dev" }],
+            links: [{ label: "LIVE", href: "https://www.cohortz.dev" }],
           },
         ],
       },
