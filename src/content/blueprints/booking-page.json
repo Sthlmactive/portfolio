@@ -1,0 +1,46 @@
+{
+  "id": "bookingPage",
+  "title": "Booking page",
+  "summary": "My own meeting booking page. It works out free times from my weekly hours and my calendars, read live, and confirms each booking in a single locked step so a double booking is impossible. The meeting lands in my calendar with a video link, guests get reminders and private links to reschedule or cancel, and I get an alert if a calendar ever cannot be read.",
+  "caption": "The decisions that make it reliable: live calendars and no double bookings, ever.",
+  "nodes": [
+    { "id": "calendars", "label": "Calendars", "sub": "Read live", "level": 2, "why": "My calendars are read for busy time. Confirming a booking always reads them live, never from a cache." },
+    { "id": "slots", "label": "Slot engine", "sub": "Hours minus busy", "level": 2, "why": "Free times are my weekly hours or a date override, minus calendar busy time and existing bookings, all worked out in Stockholm time." },
+    { "id": "guest", "label": "Guest", "sub": "Picks a time", "level": 2, "why": "Guests see times in their own time zone, one month at a time, and answer a few questions." },
+    { "id": "confirm", "label": "Confirm step", "sub": "One transaction", "level": 2, "why": "Confirming locks the day, checks the daily limit and saves the booking in one transaction." },
+    { "id": "database", "label": "Database", "sub": "Every booking", "level": 2, "why": "A database rule makes overlapping bookings impossible, so even two guests clicking at the same second cannot double book me." },
+    { "id": "event", "label": "Calendar event", "sub": "Video link added", "level": 2, "why": "The meeting lands in my calendar with a video link or an address in Stockholm, and a private busy hold goes in my second calendar." },
+    { "id": "reminders", "label": "Reminders", "sub": "Sent automatically", "level": 2, "why": "Reminders go out on the morning of the meeting and before it starts." },
+    { "id": "manage", "label": "Manage links", "sub": "Reschedule, cancel", "level": 2, "why": "Each guest gets private links to reschedule or cancel, backed by encrypted tokens." },
+
+    { "id": "watchdog", "label": "Calendar watchdog", "sub": "Alerts on failure", "level": 3, "why": "If a calendar cannot be read, the page shows no times instead of wrong ones and I get an alert, through a second provider if the first is the broken one." },
+    { "id": "rateLimit", "label": "Rate limits", "sub": "Stops abuse", "level": 3, "why": "Public requests are rate limited and every input is validated on the server." },
+    { "id": "assistant", "label": "AI assistant", "sub": "Proposes hours", "level": 3, "why": "In the admin I can ask an assistant to change my availability. It only proposes: nothing is saved until I press Apply, and then it is checked again." }
+  ],
+  "edges": [
+    { "from": "calendars", "to": "slots", "level": 2 },
+    { "from": "slots", "to": "guest", "level": 2 },
+    { "from": "guest", "to": "confirm", "level": 2 },
+    { "from": "calendars", "to": "confirm", "level": 2 },
+    { "from": "confirm", "to": "database", "level": 2 },
+    { "from": "database", "to": "event", "level": 2 },
+    { "from": "database", "to": "reminders", "level": 2 },
+    { "from": "database", "to": "manage", "level": 2 },
+
+    { "from": "watchdog", "to": "calendars", "level": 3 },
+    { "from": "rateLimit", "to": "guest", "level": 3 },
+    { "from": "assistant", "to": "slots", "level": 3 }
+  ],
+  "trace": {
+    "title": "Follow one booking",
+    "steps": [
+      { "node": "calendars", "edgeFrom": null, "caption": "My calendars are read for busy time." },
+      { "node": "slots", "edgeFrom": "calendars", "caption": "The slot engine works out which times are free." },
+      { "node": "guest", "edgeFrom": "slots", "caption": "A guest picks a time in their own time zone and answers a few questions." },
+      { "node": "confirm", "edgeFrom": "guest", "caption": "Confirming reads my calendars live again and locks that day." },
+      { "node": "database", "edgeFrom": "confirm", "caption": "The booking is saved, and a database rule makes a double booking impossible." },
+      { "node": "event", "edgeFrom": "database", "caption": "The meeting lands in my calendar with a video link." },
+      { "node": "reminders", "edgeFrom": "database", "caption": "Reminders go out before the meeting." }
+    ]
+  }
+}

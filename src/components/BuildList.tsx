@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import Blueprint from "@/components/Blueprint";
+import { blueprints } from "@/content/blueprints";
 import { site, type Build } from "@/content/site";
 
 // The list itself lives in src/content/site.ts (site.builds.groups). Layout
@@ -122,6 +124,10 @@ function BuildRow({
       <div className="build-reveal">
         <div className="build-reveal-inner">
           <p className="build-desc">{build.description}</p>
+
+          {build.blueprint && (
+            <Blueprint blueprint={blueprints[build.blueprint]} />
+          )}
 
           {build.stack.length > 0 && (
             <ul className="build-stack" aria-label="Stack">

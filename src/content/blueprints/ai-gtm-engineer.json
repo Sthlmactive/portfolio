@@ -1,0 +1,50 @@
+{
+  "id": "gtmEngineer",
+  "title": "AI GTM engineer",
+  "summary": "Our head of outbound. Every day it searches for fresh reasons to contact each company in our market, the best fits rise to the top, and for each pick it finds the person who owns the spend and writes a personal email built on that company's own news. I review and send every email myself. Every Sunday it learns what booked meetings and delivers a newspaper on what to change.",
+  "caption": "The decisions that keep outreach personal: real signals, one contact each, my review.",
+  "nodes": [
+    { "id": "scan", "label": "Signal scan", "sub": "Daily why now", "level": 2, "why": "Every day an agent searches the news for a reason to contact each target company now, like an acquisition or a new hire. A signal needs a real date and a source it actually opened." },
+    { "id": "market", "label": "Market list", "sub": "Scored companies", "level": 2, "why": "Signals score and tier every company in our market, so the best fits rise to the top." },
+    { "id": "pick", "label": "Daily pick", "sub": "Top tier first", "level": 2, "why": "Each weekday the highest scoring companies are reserved for outreach and held, so no company is picked twice." },
+    { "id": "person", "label": "Right person", "sub": "The spend owner", "level": 2, "why": "Finds the person who decides on spend: the CEO in a small company, the CFO once there is one." },
+    { "id": "writer", "label": "Email writer", "sub": "Built on the news", "level": 2, "why": "Writes a personal email in Swedish that opens with the company's own recent news, or a specific observation when there is none." },
+    { "id": "review", "label": "My review", "sub": "I send each one", "level": 2, "why": "Every email waits for me. I review it and send it myself from the inbox." },
+    { "id": "funnel", "label": "Outbound funnel", "sub": "Inbox is the truth", "level": 2, "why": "Replies are labelled in the inbox, which stays the single source of truth for every funnel number." },
+    { "id": "weekly", "label": "Weekly analysis", "sub": "Every Sunday", "level": 2, "why": "Every Sunday it reviews the week by segment, trigger, template and opener, and plans the next week." },
+    { "id": "paper", "label": "Weekly paper", "sub": "For Sunday morning", "level": 2, "why": "The findings arrive as a newspaper I read like a morning paper, not as a dashboard." },
+
+    { "id": "noGuessing", "label": "No guessing", "sub": "Real sources only", "level": 3, "why": "No signal, figure or fact is invented. When in doubt, it is left out." },
+    { "id": "neverTwice", "label": "Never twice", "sub": "One contacted list", "level": 3, "why": "Everyone already contacted, by me or my teammate, is checked first, so nobody gets cold emailed twice." },
+    { "id": "playbook", "label": "Playbook rules", "sub": "Learned from data", "level": 3, "why": "The agent proposes outreach rules from what books meetings. I approve new ones; it retires failing ones on its own." },
+    { "id": "costGuard", "label": "Cost guard", "sub": "Free lookups only", "level": 3, "why": "The agents may only use free lookups in the data tools, so the daily run never burns credits." }
+  ],
+  "edges": [
+    { "from": "scan", "to": "market", "level": 2 },
+    { "from": "market", "to": "pick", "level": 2 },
+    { "from": "pick", "to": "person", "level": 2 },
+    { "from": "person", "to": "writer", "level": 2 },
+    { "from": "writer", "to": "review", "level": 2 },
+    { "from": "review", "to": "funnel", "level": 2 },
+    { "from": "funnel", "to": "weekly", "level": 2 },
+    { "from": "weekly", "to": "paper", "level": 2 },
+
+    { "from": "noGuessing", "to": "scan", "level": 3 },
+    { "from": "neverTwice", "to": "person", "level": 3 },
+    { "from": "playbook", "to": "writer", "level": 3 },
+    { "from": "costGuard", "to": "person", "level": 3 }
+  ],
+  "trace": {
+    "title": "Follow one company",
+    "steps": [
+      { "node": "scan", "edgeFrom": null, "caption": "A news search finds a fresh reason to reach out, like a new acquisition." },
+      { "node": "market", "edgeFrom": "scan", "caption": "The company's score rises on the market list." },
+      { "node": "pick", "edgeFrom": "market", "caption": "It is picked for today's outreach and held." },
+      { "node": "person", "edgeFrom": "pick", "caption": "The agent finds the person who owns the spend." },
+      { "node": "writer", "edgeFrom": "person", "caption": "It writes a personal email built on the company's own news." },
+      { "node": "review", "edgeFrom": "writer", "caption": "I review it and send it myself." },
+      { "node": "funnel", "edgeFrom": "review", "caption": "Their reply is labelled in the inbox." },
+      { "node": "weekly", "edgeFrom": "funnel", "caption": "On Sunday the agent learns what worked and plans the week." }
+    ]
+  }
+}

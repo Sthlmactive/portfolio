@@ -1,0 +1,38 @@
+{
+  "id": "contentResearch",
+  "title": "Content research engine",
+  "summary": "A research engine for creators. It takes a niche, a location and a brand, collects recent videos from creators in that space, keeps only the true top performers by engagement, and has an AI model turn them into insights and repeatable video formats, each tied to the videos it came from. Pick a format and it writes a script for your brand.",
+  "caption": "The decisions that keep it honest: real numbers in, complete answers out.",
+  "nodes": [
+    { "id": "profile", "label": "Brand profile", "sub": "Niche and location", "level": 2, "why": "I describe the niche, the location and the brand I am building. That decides where the engine looks." },
+    { "id": "collector", "label": "Video collector", "sub": "Recent top videos", "level": 2, "why": "Collects recent videos from creators in that niche on short video platforms." },
+    { "id": "filter", "label": "Engagement filter", "sub": "Best by engagement", "level": 2, "why": "Ranks every video by likes, comments, shares and saves against its views, and keeps only the top performers, so the AI never reads noise." },
+    { "id": "analysis", "label": "AI analysis", "sub": "Insights, formats", "level": 2, "why": "An AI model returns insights and repeatable video formats, each with why it works, tied to the exact videos it came from." },
+    { "id": "database", "label": "Database", "sub": "Per user, private", "level": 2, "why": "Every company, run and script belongs to one user, and access rules keep each user's data their own." },
+    { "id": "scripts", "label": "Script writer", "sub": "From a format", "level": 2, "why": "Pick a format and the engine writes a script for your brand from it, ready to film." },
+
+    { "id": "outputCheck", "label": "Output check", "sub": "Retry once", "level": 3, "why": "Every analysis must return the full set of insights and formats. If it comes back short it runs once more, then fails loudly instead of showing half a result." },
+    { "id": "costs", "label": "Cost tracking", "sub": "Per run", "level": 3, "why": "Each run records what the AI cost, so research stays cheap enough to run often." }
+  ],
+  "edges": [
+    { "from": "profile", "to": "collector", "level": 2 },
+    { "from": "collector", "to": "filter", "level": 2 },
+    { "from": "filter", "to": "analysis", "level": 2 },
+    { "from": "analysis", "to": "database", "level": 2 },
+    { "from": "database", "to": "scripts", "level": 2 },
+
+    { "from": "outputCheck", "to": "analysis", "level": 3 },
+    { "from": "costs", "to": "database", "level": 3 }
+  ],
+  "trace": {
+    "title": "Follow one research run",
+    "steps": [
+      { "node": "profile", "edgeFrom": null, "caption": "A creator describes their niche, location and brand." },
+      { "node": "collector", "edgeFrom": "profile", "caption": "The engine collects recent videos from creators in that space." },
+      { "node": "filter", "edgeFrom": "collector", "caption": "Only the true top performers by engagement go through." },
+      { "node": "analysis", "edgeFrom": "filter", "caption": "An AI model turns them into insights and repeatable formats." },
+      { "node": "database", "edgeFrom": "analysis", "caption": "The run is saved privately to that creator's account." },
+      { "node": "scripts", "edgeFrom": "database", "caption": "They pick a format and get a script written for their brand." }
+    ]
+  }
+}

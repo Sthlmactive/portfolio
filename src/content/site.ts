@@ -11,6 +11,8 @@
 //   funded, or say it has signed supplier partners; never "courses" for Cohortz.
 // ---------------------------------------------------------------------------
 
+import type { BlueprintId } from "@/content/blueprints";
+
 export type SiteLink = { label: string; href: string };
 
 export type Chapter = {
@@ -43,6 +45,8 @@ export type Build = {
   links: SiteLink[];
   /** "private" shows a muted, non clickable PRIVATE label. */
   repo?: "public" | "private";
+  /** System design blueprint shown under the description, from src/content/blueprints. */
+  blueprint?: BlueprintId;
 };
 
 export type BuildGroup = { label: string; builds: Build[] };
@@ -277,50 +281,149 @@ export const site = {
     sub: "The systems I have built so one person can run an entire enterprise. Shipped and in progress.",
     groups: list<BuildGroup>([
       {
-        label: "The AI company",
+        label: "Builds",
         builds: [
+          {
+            name: "Intelligent inbox",
+            teaser: "Sorts the email so I only see what needs me.",
+            description:
+              "My own email app across three mailboxes. It surfaces what needs attention, labels every reply, tracks every outreach conversation and follow up, and sends warm leads to the CRM with one click.",
+            stack: [],
+            year: "2026",
+            status: "LIVE",
+            statusLabel: "LIVE / INTERNAL USE",
+            links: [],
+            blueprint: "intelligentInbox",
+          },
+          {
+            name: "Intelligent CRM",
+            teaser: "Every lead, every company, and what happens next.",
+            description:
+              "Our own agentic CRM. It holds the whole market we sell to with a live status for every company, researches new leads by itself and pulls in meeting notes automatically, so the next step is always clear.",
+            stack: [],
+            year: "2026",
+            status: "LIVE",
+            statusLabel: "LIVE / INTERNAL USE",
+            links: [],
+            blueprint: "intelligentCrm",
+          },
+          {
+            name: "Viral reel engine",
+            teaser: "Finds viral reels and remakes them as our own.",
+            description:
+              "It finds reels that went far beyond their creator's normal reach, then remakes them cut for cut with our own script, character, voice and music, across several Instagram accounts. It learns from what performs and builds the next reels from the winners.",
+            stack: [],
+            year: "2026",
+            status: "LIVE",
+            statusLabel: "LIVE / INTERNAL USE",
+            links: [],
+            blueprint: "viralReelEngine",
+          },
+          {
+            name: "Applicant tracking",
+            teaser: "Every applicant, from careers page to decision.",
+            description:
+              "Our own applicant tracking system. Applications from the BackingNordics careers pages land in it automatically.",
+            stack: [],
+            year: "2026",
+            status: "LIVE",
+            statusLabel: "LIVE / INTERNAL USE",
+            links: [],
+            blueprint: "applicantTracking",
+          },
+          {
+            name: "Booking page",
+            teaser: "Book a meeting with me.",
+            description:
+              "My own booking page. It reads my calendar live, offers different meeting types and sends reminders.",
+            stack: [],
+            year: "2026",
+            status: "LIVE",
+            links: [{ label: "LIVE", href: BOOKING_URL }],
+            blueprint: "bookingPage",
+          },
+          {
+            name: "The voice to text AI",
+            teaser: "Talk and it writes. Nothing leaves the machine.",
+            description:
+              "Turns speech into clear, polished writing in every app on the Mac. Built on Apple Intelligence, so it runs on the machine.",
+            stack: [],
+            year: "2026",
+            status: "LIVE",
+            statusLabel: "LIVE / INTERNAL USE",
+            links: [],
+            repo: "private",
+            blueprint: "voiceToText",
+          },
+          {
+            name: "Content research engine",
+            teaser: "Kill the search for viral content.",
+            description:
+              "A content research engine for creators. You describe your niche, your location, and the brand you are building. The AI then finds creators like you, scans the last 90 days of their output, and returns a ranked list of what actually went viral. Instead of scrolling for hours looking for inspiration, you get proven formats you can rebuild for your own audience.",
+            stack: [],
+            year: "2025",
+            status: "LIVE",
+            statusLabel: "LIVE / INTERNAL USE",
+            links: [],
+            blueprint: "contentResearch",
+          },
+          {
+            name: "My boring game app",
+            teaser: "Seven games, two languages, shipped.",
+            description:
+              "Didn't know what to do when I was bored, and there are no games on airplanes. So I put all the classic brain games in one boring app. Free, no ads, built for myself. Something to play at 30,000 feet and whenever else I have nothing to do.",
+            stack: [],
+            year: "2025",
+            status: "LIVE",
+            links: [],
+            blueprint: "boringGame",
+          },
           {
             name: "AI headquarters",
             teaser: "Where all my AI agents work, in one place.",
             description:
               "The headquarters of my AI company. Every agent sits in one family tree with the company brain at the top, so I can see what each one is doing and step in when something needs changing.",
-            stack: ["NEXT.JS", "SUPABASE", "VERCEL"],
+            stack: [],
             year: "2026",
             status: "LIVE",
             statusLabel: "LIVE / INTERNAL USE",
             links: [],
+            blueprint: "aiHeadquarters",
           },
           {
             name: "Company brain",
             teaser: "The company brain every agent reads.",
             description:
               "Everything the company knows in one place: decisions, rules, experiments, lessons, and every person and company we talk to. A librarian agent keeps it correct, and every other agent reads from it before it acts.",
-            stack: ["NEXT.JS", "SUPABASE", "LLM"],
+            stack: [],
             year: "2026",
             status: "BUILDING",
             links: [],
+            blueprint: "companyBrain",
           },
           {
             name: "AI GTM engineer",
             teaser: "Finds who is worth talking to, and how to reach them.",
             description:
               "Our head of outbound. Every weekday it scans the market for companies that just became a fit, finds the right person, and writes a personal email built on what that company has actually been doing, which I review and send. Every Sunday it delivers a weekly newspaper on what worked and what to change.",
-            stack: ["NEXT.JS", "PYTHON", "AUTOMATIONS"],
+            stack: [],
             year: "2026",
             status: "LIVE",
             statusLabel: "LIVE / INTERNAL USE",
             links: [],
+            blueprint: "gtmEngineer",
           },
           {
             name: "AI marketing department",
             teaser: "Plans campaigns, ships them, then grades itself.",
             description:
               "Our head of inbound. Every day it researches viral content, competitor news and new launches, turns those insights into campaigns, and keeps watching them once they are live. It also owns SEO and visibility in AI search.",
-            stack: ["NEXT.JS", "TYPESCRIPT", "LLM"],
+            stack: [],
             year: "2026",
             status: "LIVE",
             statusLabel: "LIVE / INTERNAL USE",
             links: [],
+            blueprint: "marketingDept",
           },
         ],
       },
@@ -356,98 +459,6 @@ export const site = {
             year: "2026",
             status: "LIVE",
             links: [{ label: "LIVE", href: "https://www.cohortz.dev" }],
-          },
-        ],
-      },
-      {
-        label: "Tools",
-        builds: [
-          {
-            name: "Intelligent inbox",
-            teaser: "Sorts the email so I only see what needs me.",
-            description:
-              "My own email app across three mailboxes. It surfaces what needs attention, labels every reply, tracks every outreach conversation and follow up, and sends warm leads to the CRM with one click.",
-            stack: ["NEXT.JS", "GMAIL API", "NEON", "LLM"],
-            year: "2026",
-            status: "LIVE",
-            statusLabel: "LIVE / INTERNAL USE",
-            links: [],
-          },
-          {
-            name: "Intelligent CRM",
-            teaser: "Every lead, every company, and what happens next.",
-            description:
-              "Our own agentic CRM. It holds the whole market we sell to with a live status for every company, researches new leads by itself and pulls in meeting notes automatically, so the next step is always clear.",
-            stack: ["NEXT.JS", "SUPABASE", "MCP"],
-            year: "2026",
-            status: "LIVE",
-            statusLabel: "LIVE / INTERNAL USE",
-            links: [],
-          },
-          {
-            name: "Viral reel engine",
-            teaser: "Finds viral reels and remakes them as our own.",
-            description:
-              "It finds reels that went far beyond their creator's normal reach, then remakes them cut for cut with our own script, character, voice and music, across several Instagram accounts. It learns from what performs and builds the next reels from the winners.",
-            stack: ["REMOTION", "ELEVENLABS", "NEON", "NEXT.JS"],
-            year: "2026",
-            status: "LIVE",
-            statusLabel: "LIVE / INTERNAL USE",
-            links: [],
-          },
-          {
-            name: "Applicant tracking",
-            teaser: "Every applicant, from careers page to decision.",
-            description:
-              "Our own applicant tracking system. Applications from the BackingNordics careers pages land in it automatically.",
-            stack: ["NEXT.JS", "SUPABASE"],
-            year: "2026",
-            status: "LIVE",
-            statusLabel: "LIVE / INTERNAL USE",
-            links: [],
-          },
-          {
-            name: "Booking page",
-            teaser: "Book a meeting with me.",
-            description:
-              "My own booking page. It reads my calendar live, offers different meeting types and sends reminders.",
-            stack: ["NEXT.JS", "GOOGLE CALENDAR"],
-            year: "2026",
-            status: "LIVE",
-            links: [{ label: "LIVE", href: BOOKING_URL }],
-          },
-          {
-            name: "The voice to text AI",
-            teaser: "Talk and it writes. Nothing leaves the machine.",
-            description:
-              "Turns speech into clear, polished writing in every app on the Mac. Built on Apple Intelligence, so it runs on the machine.",
-            stack: ["SWIFT", "SPEECHANALYZER", "FOUNDATIONMODELS", "AVAUDIOENGINE"],
-            year: "2026",
-            status: "LIVE",
-            statusLabel: "LIVE / INTERNAL USE",
-            links: [],
-            repo: "private",
-          },
-          {
-            name: "Content research engine",
-            teaser: "Kill the search for viral content.",
-            description:
-              "A content research engine for creators. You describe your niche, your location, and the brand you are building. The AI then finds creators like you, scans the last 90 days of their output, and returns a ranked list of what actually went viral. Instead of scrolling for hours looking for inspiration, you get proven formats you can rebuild for your own audience.",
-            stack: ["AI", "CONTENT", "RESEARCH"],
-            year: "2025",
-            status: "LIVE",
-            statusLabel: "LIVE / INTERNAL USE",
-            links: [],
-          },
-          {
-            name: "My boring game app",
-            teaser: "Seven games, two languages, shipped.",
-            description:
-              "Didn't know what to do when I was bored, and there are no games on airplanes. So I put all the classic brain games in one boring app. Free, no ads, built for myself. Something to play at 30,000 feet and whenever else I have nothing to do.",
-            stack: ["SWIFT", "NEXT.JS"],
-            year: "2025",
-            status: "LIVE",
-            links: [],
           },
         ],
       },

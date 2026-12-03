@@ -1,0 +1,46 @@
+{
+  "id": "aiHeadquarters",
+  "title": "AI headquarters",
+  "summary": "The headquarters of my AI company. Each agent gets its numbers live from the systems where the work happens and its context from the company brain, runs on a schedule, and writes its brief back. Everything sits in one family tree with the company brain at the top. Agents recommend; I decide.",
+  "caption": "The decisions that keep agents in check: they recommend, I decide.",
+  "nodes": [
+    { "id": "systems", "label": "Live systems", "sub": "Inbox, CRM, site", "level": 2, "why": "Each agent's numbers come straight from where the work happens: the inbox for outbound, the CRM for leads, search data for the website. The inbox is the single source of truth for the outbound funnel." },
+    { "id": "brain", "label": "Company brain", "sub": "Shared context", "level": 2, "why": "Every agent reads the same company briefing from the brain, so they all work from one version of the truth." },
+    { "id": "input", "label": "Analysis input", "sub": "Prepared per agent", "level": 2, "why": "Before each run, headquarters prepares one input per agent: its numbers, its playbook, its rules and its last brief." },
+    { "id": "agents", "label": "AI agents", "sub": "Weekly runs", "level": 2, "why": "The outbound, inbound and goals agents each run on a schedule, review their area and plan the week ahead." },
+    { "id": "briefs", "label": "Weekly briefs", "sub": "Read like a paper", "level": 2, "why": "Each agent writes its brief back to headquarters, and the outbound brief arrives as a newspaper I read on Sunday morning." },
+    { "id": "goals", "label": "Goals agent", "sub": "Output goals only", "level": 2, "why": "One agent tracks only results, like paying customers and revenue, never activity like emails sent, and tells me who owns any gap." },
+    { "id": "hq", "label": "Headquarters", "sub": "One family tree", "level": 2, "why": "Every agent sits in one family tree with the company brain at the top, so I can see what each one is doing and step in." },
+    { "id": "me", "label": "My decisions", "sub": "I approve changes", "level": 2, "why": "Agents propose, I decide. New playbook rules, spending and anything said in my name wait for my approval." },
+
+    { "id": "keys", "label": "Agent keys", "sub": "One key each", "level": 3, "why": "Each agent proves who it is with its own key, so one agent can never open another agent's data. A missing key fails closed." },
+    { "id": "learning", "label": "Self learning", "sub": "Rules from data", "level": 3, "why": "Agents propose new playbook rules from what the data shows and retire failing ones on their own. New rules need my OK." },
+    { "id": "readOnly", "label": "Read only", "sub": "Never acts", "level": 3, "why": "Agents analyse and recommend only. They never send, change or delete anything in any system." }
+  ],
+  "edges": [
+    { "from": "systems", "to": "input", "level": 2 },
+    { "from": "brain", "to": "input", "level": 2 },
+    { "from": "input", "to": "agents", "level": 2 },
+    { "from": "agents", "to": "briefs", "level": 2 },
+    { "from": "briefs", "to": "goals", "level": 2 },
+    { "from": "briefs", "to": "hq", "level": 2 },
+    { "from": "goals", "to": "hq", "level": 2 },
+    { "from": "hq", "to": "me", "level": 2 },
+
+    { "from": "keys", "to": "agents", "level": 3 },
+    { "from": "learning", "to": "agents", "level": 3 },
+    { "from": "readOnly", "to": "agents", "level": 3 }
+  ],
+  "trace": {
+    "title": "Follow one week",
+    "steps": [
+      { "node": "systems", "edgeFrom": null, "caption": "Live numbers are read from the inbox, the CRM and the website." },
+      { "node": "input", "edgeFrom": "systems", "caption": "Headquarters prepares each agent's input: numbers, playbook and rules." },
+      { "node": "agents", "edgeFrom": "input", "caption": "On Sunday each agent reviews its week and plans the next." },
+      { "node": "briefs", "edgeFrom": "agents", "caption": "Each one writes its brief back to headquarters." },
+      { "node": "goals", "edgeFrom": "briefs", "caption": "The goals agent checks whether we are on pace, and who owns any gap." },
+      { "node": "hq", "edgeFrom": "goals", "caption": "Everything lands in one family tree I can read in one place." },
+      { "node": "me", "edgeFrom": "hq", "caption": "I approve or reject what they propose." }
+    ]
+  }
+}

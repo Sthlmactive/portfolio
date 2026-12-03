@@ -1,0 +1,40 @@
+{
+  "id": "voiceToText",
+  "title": "The voice to text AI",
+  "summary": "A dictation app for the Mac that runs entirely on the machine. Hold a key and talk: speech is turned into text by the computer's own model, a personal dictionary fixes names and terms, an on device AI cleans up fillers, punctuation and lists, and the text appears at the cursor in any app. No audio or text ever leaves the computer.",
+  "caption": "The decisions that keep it private: everything runs on the machine.",
+  "nodes": [
+    { "id": "hotkey", "label": "Push to talk", "sub": "Hold a key", "level": 2, "why": "The microphone is only live while the key is held, so it never listens in the background." },
+    { "id": "recorder", "label": "Recorder", "sub": "Mic while held", "level": 2, "why": "Records from the microphone I pick and stops the moment the key is released." },
+    { "id": "transcriber", "label": "Speech to text", "sub": "On the machine", "level": 2, "why": "Speech is turned into text by the computer's own on device model. Audio never leaves the machine." },
+    { "id": "dictionary", "label": "My dictionary", "sub": "Fixes my words", "level": 2, "why": "A personal list of names and terms rewrites what was misheard, the same way every time, before any AI sees it." },
+    { "id": "cleanup", "label": "AI cleanup", "sub": "On device model", "level": 2, "why": "An on device AI model removes filler words, fixes punctuation, formats lists and resolves spoken corrections. Nothing goes to the cloud." },
+    { "id": "insert", "label": "Insert at cursor", "sub": "In any app", "level": 2, "why": "The text is pasted at the cursor in whatever app is open, and my clipboard is put back exactly as it was." },
+
+    { "id": "neverAnswers", "label": "Never answers", "sub": "Cleans, not chats", "level": 3, "why": "The AI is framed to clean my words, never to reply to them, so a dictated question stays a question." },
+    { "id": "timeLimit", "label": "Time limit", "sub": "Never hangs", "level": 3, "why": "Every step races a deadline. If the AI stalls, control comes back and the text still arrives." },
+    { "id": "fallback", "label": "Fallback", "sub": "Works without AI", "level": 3, "why": "If the on device AI is turned off, dictation still works with basic cleanup." }
+  ],
+  "edges": [
+    { "from": "hotkey", "to": "recorder", "level": 2 },
+    { "from": "recorder", "to": "transcriber", "level": 2 },
+    { "from": "transcriber", "to": "dictionary", "level": 2 },
+    { "from": "dictionary", "to": "cleanup", "level": 2 },
+    { "from": "cleanup", "to": "insert", "level": 2 },
+
+    { "from": "neverAnswers", "to": "cleanup", "level": 3 },
+    { "from": "timeLimit", "to": "cleanup", "level": 3 },
+    { "from": "fallback", "to": "insert", "level": 3 }
+  ],
+  "trace": {
+    "title": "Follow one sentence",
+    "steps": [
+      { "node": "hotkey", "edgeFrom": null, "caption": "I hold the key and start talking." },
+      { "node": "recorder", "edgeFrom": "hotkey", "caption": "The microphone records only while the key is held." },
+      { "node": "transcriber", "edgeFrom": "recorder", "caption": "The computer's own model turns speech into text. No audio leaves the machine." },
+      { "node": "dictionary", "edgeFrom": "transcriber", "caption": "My personal dictionary fixes names and terms it misheard." },
+      { "node": "cleanup", "edgeFrom": "dictionary", "caption": "The on device AI removes fillers and fixes punctuation and lists." },
+      { "node": "insert", "edgeFrom": "cleanup", "caption": "Clean text appears at the cursor in whatever app is open." }
+    ]
+  }
+}

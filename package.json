@@ -5,6 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "node scripts/check-blueprints.mjs",
+    "check:blueprints": "node scripts/check-blueprints.mjs",
     "start": "next start",
     "lint": "eslint"
   },

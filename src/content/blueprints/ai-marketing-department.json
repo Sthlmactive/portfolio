@@ -1,0 +1,45 @@
+{
+  "id": "marketingDept",
+  "title": "AI marketing department",
+  "summary": "Our head of inbound. It works from one written plan, reads search data, a nightly check of whether AI assistants name us, and the source of every inbound lead, then every Sunday turns that into campaigns and drafts. It forecasts what each move should bring and grades those forecasts later. A post engine publishes for search on its own, and anything that spends money, changes the live site or speaks in my name waits for me.",
+  "caption": "The decisions that keep it honest: one number, cited sources, graded forecasts.",
+  "nodes": [
+    { "id": "plan", "label": "The plan", "sub": "Positioning first", "level": 2, "why": "The department works from one written plan: positioning first, then the website, then one or two channels, judged by meetings held with the right buyers." },
+    { "id": "blog", "label": "Blog engine", "sub": "Adds posts itself", "level": 2, "why": "A post engine publishes articles for search and AI answers on its own. I review them daily, and it may only add posts, never edit or remove others." },
+    { "id": "search", "label": "Search data", "sub": "Rankings, clicks", "level": 2, "why": "Reads search rankings and clicks for the website, read only." },
+    { "id": "aiVisibility", "label": "AI visibility", "sub": "Nightly AI check", "level": 2, "why": "Every night it asks AI assistants the questions our buyers ask, and records whether we are named and which sources they cite." },
+    { "id": "leads", "label": "Lead data", "sub": "Per lead source", "level": 2, "why": "Every inbound lead is traced to its page, source and campaign, read from the CRM." },
+    { "id": "weekly", "label": "Weekly run", "sub": "Every Sunday", "level": 2, "why": "Every Sunday it analyses inbound against the plan and the numbers." },
+    { "id": "forecasts", "label": "Forecasts", "sub": "Grades itself", "level": 2, "why": "Each run makes forecasts and later scores them against what actually happened, so its judgement is measured, not assumed." },
+    { "id": "brief", "label": "Brief and drafts", "sub": "Campaigns to ship", "level": 2, "why": "It turns the findings into campaigns, page changes and drafts, ready for me." },
+    { "id": "approval", "label": "My approval", "sub": "Money, site, voice", "level": 2, "why": "It is free to research, analyse and draft. Anything that spends money, changes the live site or speaks in my name waits for me." },
+
+    { "id": "allowedSources", "label": "Allowed sources", "sub": "Cited experts only", "level": 3, "why": "Outside knowledge comes only from an approved list of sources, and every claim cites one." },
+    { "id": "oneNumber", "label": "One number", "sub": "Right fit meetings", "level": 3, "why": "It is judged on one number: meetings held with buyers who fit, from inbound, never traffic or post counts." },
+    { "id": "evidence", "label": "Evidence rules", "sub": "Data over opinion", "level": 3, "why": "Clear rules decide how much weight each piece of evidence gets, and what our own data has taught comes before outside advice." }
+  ],
+  "edges": [
+    { "from": "blog", "to": "search", "level": 2 },
+    { "from": "plan", "to": "weekly", "level": 2 },
+    { "from": "search", "to": "weekly", "level": 2 },
+    { "from": "aiVisibility", "to": "weekly", "level": 2 },
+    { "from": "leads", "to": "weekly", "level": 2 },
+    { "from": "weekly", "to": "forecasts", "level": 2 },
+    { "from": "forecasts", "to": "brief", "level": 2 },
+    { "from": "brief", "to": "approval", "level": 2 },
+
+    { "from": "allowedSources", "to": "weekly", "level": 3 },
+    { "from": "oneNumber", "to": "plan", "level": 3 },
+    { "from": "evidence", "to": "forecasts", "level": 3 }
+  ],
+  "trace": {
+    "title": "Follow one campaign",
+    "steps": [
+      { "node": "aiVisibility", "edgeFrom": null, "caption": "The nightly AI check finds a buyer question where we are never named." },
+      { "node": "weekly", "edgeFrom": "aiVisibility", "caption": "On Sunday the department analyses it against the plan and the numbers." },
+      { "node": "forecasts", "edgeFrom": "weekly", "caption": "It forecasts what fixing it should bring, and grades last week's forecasts." },
+      { "node": "brief", "edgeFrom": "forecasts", "caption": "It drafts the campaign: the page, the content and where to earn mentions." },
+      { "node": "approval", "edgeFrom": "brief", "caption": "I approve it before anything goes live." }
+    ]
+  }
+}

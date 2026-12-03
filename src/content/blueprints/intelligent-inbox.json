@@ -1,0 +1,48 @@
+{
+  "id": "intelligentInbox",
+  "title": "Intelligent inbox",
+  "summary": "An email system built for outbound sales across three mailboxes. A background worker keeps every mailbox in sync, an AI model labels and summarises each reply to outreach, and only conversations that need an answer reach the inbox. Cold follow ups, paced sending and safety checks run on their own, and interested replies go to the CRM in one click.",
+  "caption": "The decisions that keep it safe: checks, limits and memory.",
+  "nodes": [
+    { "id": "mailboxes", "label": "Mailboxes", "sub": "Three addresses", "level": 2, "why": "Three addresses act like one inbox, but every reply must leave from the mailbox the conversation started in." },
+    { "id": "sync", "label": "Sync worker", "sub": "Pulls new mail", "level": 2, "why": "Runs in the background so the inbox is current the moment I open it, without burning server time." },
+    { "id": "database", "label": "Database", "sub": "Threads and state", "level": 2, "why": "One record per person across all mailboxes, so nobody is counted or contacted twice." },
+    { "id": "labeler", "label": "AI labeler", "sub": "Labels every reply", "level": 2, "why": "Reads the latest message, not the first reply, so the label matches where the conversation is now." },
+    { "id": "inbox", "label": "Inbox", "sub": "Only what needs me", "level": 2, "why": "Shows only threads that need me. Everything else is handled or out of the way." },
+    { "id": "followups", "label": "Follow ups", "sub": "Who never replied", "level": 2, "why": "Only people who never answered get cold follow ups. Anyone who replied is moved out automatically." },
+    { "id": "queue", "label": "Send queue", "sub": "Paced sending", "level": 2, "why": "Sends are spaced out over time instead of all at once, so the mailboxes keep a good sender reputation." },
+    { "id": "crm", "label": "CRM", "sub": "One click lead", "level": 2, "why": "Interested replies become CRM leads in one click, delivered with retries so none get lost." },
+
+    { "id": "sendChecks", "label": "Send checks", "sub": "Before every send", "level": 3, "why": "Before any cold mail leaves it checks: did they already answer, may we mail them, is there daily budget left. Every send still needs my click." },
+    { "id": "dupGuard", "label": "Duplicate guard", "sub": "Across the team", "level": 3, "why": "Warns when a person or company was already contacted, by me or my teammate, before I write again." },
+    { "id": "voice", "label": "Voice memory", "sub": "Drafts like me", "level": 3, "why": "Learns from what I actually send, so reply drafts sound like me." },
+    { "id": "research", "label": "Lead research", "sub": "Verified signals", "level": 3, "why": "Looks for one fresh, verified signal per lead and drops anything stale instead of guessing." }
+  ],
+  "edges": [
+    { "from": "mailboxes", "to": "sync", "level": 2 },
+    { "from": "sync", "to": "labeler", "level": 2 },
+    { "from": "sync", "to": "database", "level": 2 },
+    { "from": "labeler", "to": "database", "level": 2 },
+    { "from": "database", "to": "inbox", "level": 2 },
+    { "from": "database", "to": "followups", "level": 2 },
+    { "from": "followups", "to": "queue", "level": 2 },
+    { "from": "queue", "to": "mailboxes", "level": 2 },
+    { "from": "inbox", "to": "crm", "level": 2 },
+
+    { "from": "sendChecks", "to": "queue", "level": 3 },
+    { "from": "dupGuard", "to": "sendChecks", "level": 3 },
+    { "from": "voice", "to": "inbox", "level": 3 },
+    { "from": "research", "to": "queue", "level": 3 }
+  ],
+  "trace": {
+    "title": "Follow one email",
+    "steps": [
+      { "node": "mailboxes", "edgeFrom": null, "caption": "A prospect answers a cold email in one of my three mailboxes." },
+      { "node": "sync", "edgeFrom": "mailboxes", "caption": "A background worker picks it up and matches it to the original outreach." },
+      { "node": "labeler", "edgeFrom": "sync", "caption": "An AI model reads their latest message and labels it Positive, Later, Not now, Not interested, Referred or Other, with a one line summary." },
+      { "node": "database", "edgeFrom": "labeler", "caption": "The label, summary and thread are stored, and the person leaves the cold follow up list." },
+      { "node": "inbox", "edgeFrom": "database", "caption": "It surfaces in my inbox because it needs an answer from me." },
+      { "node": "crm", "edgeFrom": "inbox", "caption": "One click sends the warm lead to the CRM with a summary of the conversation." }
+    ]
+  }
+}

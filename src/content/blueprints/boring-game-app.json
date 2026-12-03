@@ -1,0 +1,39 @@
+{
+  "id": "boringGame",
+  "title": "My boring game app",
+  "summary": "Seven word games in Swedish and English with ten difficulty levels each, built to feel like a native app on a phone. Licensed word lists are packed into compact word files when the app is built, every game's rules run in their own engine, and nothing is tracked: no servers, no accounts, no analytics.",
+  "caption": "The decisions that make it feel right: good word data, pure rules, nothing tracked.",
+  "nodes": [
+    { "id": "wordBuilder", "label": "Word builder", "sub": "Runs at build", "level": 2, "why": "A build step turns openly licensed Swedish and English word lists into compact files that ship with the app." },
+    { "id": "dictionary", "label": "Word dictionary", "sub": "Packed word graph", "level": 2, "why": "Every word form in both languages is packed into a compact graph that checks any guess and finds which words fit a set of letters, without loading a giant list." },
+    { "id": "answers", "label": "Answer pool", "sub": "Common words only", "level": 2, "why": "Guesses are checked against the full dictionary, but answers only come from common words, so the game never asks for an obscure one." },
+    { "id": "levels", "label": "Level ladder", "sub": "Ten levels a game", "level": 2, "why": "Every game has its own difficulty dials, such as word length, timers, hints and opponent skill, set on one ladder." },
+    { "id": "engines", "label": "Game engines", "sub": "Seven, pure rules", "level": 2, "why": "Each game's rules live in their own engine with no screen code, which makes every game fully testable." },
+    { "id": "phone", "label": "Phone app", "sub": "Home screen app", "level": 2, "why": "Built to feel native from the home screen: no keyboard popping up, no zoom, no bounce." },
+
+    { "id": "opponent", "label": "Computer opponent", "sub": "Searches moves", "level": 3, "why": "The word tile game has a computer opponent that searches possible moves, with its skill set by the level." },
+    { "id": "lazyLoad", "label": "Lazy loading", "sub": "Only what you play", "level": 3, "why": "Each language's words load only when chosen, and each game only when opened, so the app starts fast." },
+    { "id": "noBackend", "label": "No backend", "sub": "Nothing tracked", "level": 3, "why": "No servers, no accounts and no analytics. Progress is saved on the phone only." }
+  ],
+  "edges": [
+    { "from": "wordBuilder", "to": "dictionary", "level": 2 },
+    { "from": "dictionary", "to": "answers", "level": 2 },
+    { "from": "answers", "to": "engines", "level": 2 },
+    { "from": "levels", "to": "engines", "level": 2 },
+    { "from": "engines", "to": "phone", "level": 2 },
+
+    { "from": "opponent", "to": "engines", "level": 3 },
+    { "from": "lazyLoad", "to": "phone", "level": 3 },
+    { "from": "noBackend", "to": "phone", "level": 3 }
+  ],
+  "trace": {
+    "title": "Follow one game",
+    "steps": [
+      { "node": "wordBuilder", "edgeFrom": null, "caption": "Licensed word lists are turned into compact word files when the app is built." },
+      { "node": "dictionary", "edgeFrom": "wordBuilder", "caption": "Every word form is packed into a graph that checks any guess instantly." },
+      { "node": "answers", "edgeFrom": "dictionary", "caption": "The answer is picked from common words only." },
+      { "node": "engines", "edgeFrom": "answers", "caption": "The game's own engine runs the rules at the level I picked." },
+      { "node": "phone", "edgeFrom": "engines", "caption": "I play it on my phone, straight from the home screen." }
+    ]
+  }
+}

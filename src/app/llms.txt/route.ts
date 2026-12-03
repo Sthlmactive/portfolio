@@ -25,8 +25,6 @@ function treeLines(node: AgentNode, depth = 0): string[] {
 
 function render(): string {
   const { pages, howIWork: hiw } = site;
-  const ventures =
-    site.builds.groups.find((g) => g.label === "Ventures")?.builds ?? [];
 
   const lines: string[] = [
     `# ${site.name}`,
@@ -37,17 +35,10 @@ function render(): string {
     "",
     site.summary,
     "",
-    "## Ventures",
-    "",
-    ...ventures.map(
-      (v) =>
-        `- [${v.name}](${v.links[0]?.href ?? site.url}): ${v.teaser}`,
-    ),
-    "",
-    "## Builds",
-    "",
+    // One section per group, in page order (Builds, then Ventures), so every
+    // build is listed exactly once.
     ...site.builds.groups.flatMap((group) => [
-      `### ${group.label}`,
+      `## ${group.label}`,
       "",
       ...group.builds.map(buildLine),
       "",

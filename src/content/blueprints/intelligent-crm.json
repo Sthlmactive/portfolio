@@ -1,0 +1,52 @@
+{
+  "id": "intelligentCrm",
+  "title": "Intelligent CRM",
+  "summary": "A CRM that holds every company in the market we sell to, with a live status and score. Leads arrive from the inbox, the website, LinkedIn and meeting notes through a single door, a rule engine keeps every stage and timeline consistent, and AI research fills in each lead using only facts it can quote from the source. Every open lead always has one clear next step.",
+  "caption": "The decisions that keep it true: one door in, quoted evidence and approvals.",
+  "nodes": [
+    { "id": "signals", "label": "Market signals", "sub": "Scheduled jobs", "level": 2, "why": "Scheduled jobs add hiring ads, leadership changes and annual report figures as signals that score and tier each company." },
+    { "id": "market", "label": "Market list", "sub": "Our whole market", "level": 2, "why": "Holds every company we sell to with a live status, loaded from public company registers." },
+    { "id": "outreach", "label": "Daily outreach", "sub": "Top tier first", "level": 2, "why": "Each day the outreach agent reserves the highest scoring companies and holds them, so two runs never pick the same one." },
+    { "id": "sources", "label": "Lead sources", "sub": "Inbox and website", "level": 2, "why": "Leads arrive from the intelligent inbox, the website's Book a demo form and LinkedIn outreach, each through its own secured door." },
+    { "id": "meetings", "label": "Meeting notes", "sub": "Synced every day", "level": 2, "why": "A daily job attaches each meeting's notes to every person who was in it and marks the meeting as held." },
+    { "id": "door", "label": "One door in", "sub": "Every write", "level": 2, "why": "Every event, from any source or agent, goes through one function. A second write path would let a lead's stage and history disagree." },
+    { "id": "rules", "label": "Rule engine", "sub": "Sets the stage", "level": 2, "why": "Stages are worked out from what actually happened, and every move writes a timeline entry that explains itself." },
+    { "id": "database", "label": "Database", "sub": "Leads and history", "level": 2, "why": "Email is the identity key, matched exactly, so an event can never land on the wrong person." },
+    { "id": "research", "label": "AI research", "sub": "Quoted evidence", "level": 2, "why": "Researches each new lead from the company's own website. Every fact must come with the exact quote it was taken from, checked in code, or it is dropped." },
+    { "id": "board", "label": "Leads board", "sub": "Next step for each", "level": 2, "why": "Every open lead has exactly one next action: my turn, their turn or later. A lead with none shows in amber so it cannot hide." },
+
+    { "id": "catchup", "label": "Catch up job", "sub": "No lead lost", "level": 3, "why": "The website sends each lead once, with no retry. A daily job finds any that never arrived and brings them in the same way." },
+    { "id": "assistant", "label": "AI assistant", "sub": "Proposes changes", "level": 3, "why": "The assistant can read everything but has no way to write. Every change it suggests is a proposal I approve." },
+    { "id": "tools", "label": "Agent tools", "sub": "Same rules apply", "level": 3, "why": "Outside agents use the same tools and the same single write path as the app, so they follow the same rules." },
+    { "id": "fieldSources", "label": "Field sources", "sub": "Who wrote what", "level": 3, "why": "Each field remembers who set it and the evidence for it. A hand edit always wins over research or automation." }
+  ],
+  "edges": [
+    { "from": "signals", "to": "market", "level": 2 },
+    { "from": "market", "to": "outreach", "level": 2 },
+    { "from": "outreach", "to": "sources", "level": 2 },
+    { "from": "sources", "to": "door", "level": 2 },
+    { "from": "meetings", "to": "door", "level": 2 },
+    { "from": "door", "to": "rules", "level": 2 },
+    { "from": "rules", "to": "database", "level": 2 },
+    { "from": "research", "to": "database", "level": 2 },
+    { "from": "database", "to": "board", "level": 2 },
+
+    { "from": "catchup", "to": "door", "level": 3 },
+    { "from": "assistant", "to": "tools", "level": 3 },
+    { "from": "tools", "to": "door", "level": 3 },
+    { "from": "fieldSources", "to": "database", "level": 3 }
+  ],
+  "trace": {
+    "title": "Follow one lead",
+    "steps": [
+      { "node": "signals", "edgeFrom": null, "caption": "A scheduled job spots a signal at a company, like a new finance or IT hire." },
+      { "node": "market", "edgeFrom": "signals", "caption": "The company's score rises and it moves into the top tier of the market list." },
+      { "node": "outreach", "edgeFrom": "market", "caption": "The daily outreach agent reserves it, so no other run picks the same company." },
+      { "node": "sources", "edgeFrom": "outreach", "caption": "The outreach goes out, the person replies, and the inbox sends them in as a warm lead." },
+      { "node": "door", "edgeFrom": "sources", "caption": "The lead enters through the one door every write must use." },
+      { "node": "rules", "edgeFrom": "door", "caption": "The rule engine sets their stage and writes a timeline entry that explains why." },
+      { "node": "database", "edgeFrom": "rules", "caption": "The person and their history are stored, matched exactly by email." },
+      { "node": "board", "edgeFrom": "database", "caption": "On the board the lead gets one clear next step: my turn, their turn or later." }
+    ]
+  }
+}

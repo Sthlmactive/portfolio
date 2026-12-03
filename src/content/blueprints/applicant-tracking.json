@@ -1,0 +1,45 @@
+{
+  "id": "applicantTracking",
+  "title": "Applicant tracking",
+  "summary": "A private applicant tracking system for one admin. Open roles are published to the careers page from here, applications arrive through a secured server to server door with CVs going straight to private storage, and every candidate moves through a pipeline board. No AI reads or ranks anyone: people make every decision.",
+  "caption": "The decisions that keep it safe: private by design, and people make every call.",
+  "nodes": [
+    { "id": "roles", "label": "Roles editor", "sub": "Questions per role", "level": 2, "why": "Each role has its own application questions, checked so a broken form can never go live." },
+    { "id": "careers", "label": "Careers page", "sub": "On our website", "level": 2, "why": "Open roles are published from the tracking system, and the website refreshes the moment a role changes." },
+    { "id": "intake", "label": "Intake door", "sub": "Server to server", "level": 2, "why": "Applications travel from the website's server to the tracking system with a shared secret that never reaches the browser." },
+    { "id": "cvUpload", "label": "CV upload", "sub": "One time link", "level": 2, "why": "A CV goes straight into private storage through a link that works exactly once." },
+    { "id": "notify", "label": "Instant alert", "sub": "New application", "level": 2, "why": "A new application triggers an alert right away, so no candidate waits on me finding it." },
+    { "id": "database", "label": "Database", "sub": "Its own section", "level": 2, "why": "Everything lives in its own walled section of a shared database, and access rules mean only an admin can read it." },
+    { "id": "pipeline", "label": "Pipeline board", "sub": "Stage by stage", "level": 2, "why": "Each application moves through stages in one safe database step, and every move lands on the candidate's timeline." },
+    { "id": "emails", "label": "Candidate emails", "sub": "Sent from my mail", "level": 2, "why": "Replies are written from templates in the app but sent from my own mail app, so every email is personal and nothing goes out on its own." },
+
+    { "id": "adminLogin", "label": "Admin login", "sub": "One time code", "level": 3, "why": "Only listed admins can sign in, with a code sent by email. Candidates never get accounts." },
+    { "id": "privacy", "label": "Privacy rules", "sub": "Delete means gone", "level": 3, "why": "Deleting a candidate removes everything including the CV, logs never hold personal data, and long inactive candidates are flagged for removal." },
+    { "id": "noAi", "label": "No AI", "sub": "People decide", "level": 3, "why": "No AI reads, scores or ranks applicants. Every decision is made by a person." }
+  ],
+  "edges": [
+    { "from": "roles", "to": "careers", "level": 2 },
+    { "from": "careers", "to": "intake", "level": 2 },
+    { "from": "careers", "to": "cvUpload", "level": 2 },
+    { "from": "intake", "to": "notify", "level": 2 },
+    { "from": "intake", "to": "database", "level": 2 },
+    { "from": "cvUpload", "to": "database", "level": 2 },
+    { "from": "database", "to": "pipeline", "level": 2 },
+    { "from": "pipeline", "to": "emails", "level": 2 },
+
+    { "from": "adminLogin", "to": "pipeline", "level": 3 },
+    { "from": "privacy", "to": "database", "level": 3 },
+    { "from": "noAi", "to": "pipeline", "level": 3 }
+  ],
+  "trace": {
+    "title": "Follow one application",
+    "steps": [
+      { "node": "careers", "edgeFrom": null, "caption": "A candidate finds an open role on the careers page and applies." },
+      { "node": "intake", "edgeFrom": "careers", "caption": "The website's server passes the application on with a shared secret." },
+      { "node": "notify", "edgeFrom": "intake", "caption": "An alert tells me a new application is in." },
+      { "node": "database", "edgeFrom": "intake", "caption": "The application and CV are stored in their own private section." },
+      { "node": "pipeline", "edgeFrom": "database", "caption": "It appears on the pipeline board, ready to move stage by stage." },
+      { "node": "emails", "edgeFrom": "pipeline", "caption": "I reply from a template, sent from my own mail app." }
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "viralReelEngine",
+  "title": "Viral reel engine",
+  "summary": "An engine that finds reels that went far beyond their creator's normal reach, works out why they spread, and remakes them shot for shot with our own script, characters, voice and music. Every render is checked automatically, nothing posts without my approval, a calendar rolls each reel out across several Instagram accounts, and the numbers flow back so the next reels are built from what won.",
+  "caption": "The decisions that make it repeatable: measured recipes, strict checks and my OK.",
+  "nodes": [
+    { "id": "finder", "label": "Viral finder", "sub": "Beats normal reach", "level": 2, "why": "Watches chosen accounts and flags reels that went far beyond their creator's normal reach, so we only remake proven winners." },
+    { "id": "analysis", "label": "AI analysis", "sub": "Why it spread", "level": 2, "why": "An AI model studies the reel frame by frame and names why people sent and saved it, before any script is written." },
+    { "id": "recipe", "label": "Edit recipe", "sub": "Shot by shot", "level": 2, "why": "Every cut, word, visual and transition of the original is measured and written down as data, so the remake copies the edit instead of guessing." },
+    { "id": "script", "label": "Script writer", "sub": "Our words, 1 to 1", "level": 2, "why": "Our lines are written one to one against the original's story beats, in new words. Every beat stays and nothing is cut." },
+    { "id": "voice", "label": "AI voice", "sub": "One take per video", "level": 2, "why": "Each account has its own voice, and every video gets one take that every later render reuses, so voice credits are never wasted." },
+    { "id": "render", "label": "Render engine", "sub": "Code built video", "level": 2, "why": "Scenes are built in code with our own characters and brand fonts, and render the same on a Mac, a second PC or a cloud machine." },
+    { "id": "approval", "label": "My approval", "sub": "Ready to post", "level": 2, "why": "Nothing posts without my OK. Reels that pass every check wait for me in one review list." },
+    { "id": "calendar", "label": "Posting calendar", "sub": "Rotates accounts", "level": 2, "why": "Every approved reel rolls out across our accounts one day at a time, and no two accounts post the same original on the same day." },
+    { "id": "instagram", "label": "Instagram", "sub": "Several accounts", "level": 2, "why": "Only one machine at a time is allowed to post, so two computers never publish the same reel." },
+    { "id": "capture", "label": "Daily capture", "sub": "Every number kept", "level": 2, "why": "Every day the engine saves every number Instagram gives for each reel, so history that disappears from the app is never lost." },
+    { "id": "evolution", "label": "Evolution engine", "sub": "Breeds the winners", "level": 2, "why": "Each reel's hook, story shape and pacing are stored as its DNA. What performs carries into the next reels, what flops is dropped." },
+
+    { "id": "checks", "label": "Render checks", "sub": "Before every final", "level": 3, "why": "Frames, sound, length, the closing call to action and Instagram's format are all checked automatically before a final render." },
+    { "id": "viewerTest", "label": "Viewer test", "sub": "Fresh eyes check", "level": 3, "why": "A separate check compares our version with the original, shot by shot. If it still fails after a fix, it is flagged for me instead of hidden." },
+    { "id": "copyGuard", "label": "Copy guard", "sub": "Never a duplicate", "level": 3, "why": "Blocks a reel that is too close to one we already posted, so accounts never repeat themselves." },
+    { "id": "twoMachines", "label": "Two machines", "sub": "One shared brain", "level": 3, "why": "A Mac and a PC share one database and one file store, so either can build and render while the other works." }
+  ],
+  "edges": [
+    { "from": "finder", "to": "analysis", "level": 2 },
+    { "from": "analysis", "to": "recipe", "level": 2 },
+    { "from": "recipe", "to": "script", "level": 2 },
+    { "from": "script", "to": "voice", "level": 2 },
+    { "from": "voice", "to": "render", "level": 2 },
+    { "from": "render", "to": "approval", "level": 2 },
+    { "from": "approval", "to": "calendar", "level": 2 },
+    { "from": "calendar", "to": "instagram", "level": 2 },
+    { "from": "instagram", "to": "capture", "level": 2 },
+    { "from": "capture", "to": "evolution", "level": 2 },
+    { "from": "evolution", "to": "script", "level": 2 },
+
+    { "from": "checks", "to": "approval", "level": 3 },
+    { "from": "viewerTest", "to": "render", "level": 3 },
+    { "from": "copyGuard", "to": "calendar", "level": 3 },
+    { "from": "twoMachines", "to": "render", "level": 3 }
+  ],
+  "trace": {
+    "title": "Follow one reel",
+    "steps": [
+      { "node": "finder", "edgeFrom": null, "caption": "A reel in our niche goes far beyond its creator's normal reach, and the finder flags it." },
+      { "node": "analysis", "edgeFrom": "finder", "caption": "An AI model studies it frame by frame and names why people sent and saved it." },
+      { "node": "recipe", "edgeFrom": "analysis", "caption": "Every cut, word and visual is measured into a shot by shot recipe." },
+      { "node": "script", "edgeFrom": "recipe", "caption": "Our script follows the original's story beat for beat, in new words." },
+      { "node": "voice", "edgeFrom": "script", "caption": "The account's own AI voice reads it in one take." },
+      { "node": "render", "edgeFrom": "voice", "caption": "The scenes are built in code, rendered and checked automatically." },
+      { "node": "approval", "edgeFrom": "render", "caption": "It waits for my OK before anything goes out." },
+      { "node": "calendar", "edgeFrom": "approval", "caption": "The calendar rolls it out across our accounts, one day at a time." },
+      { "node": "instagram", "edgeFrom": "calendar", "caption": "It goes live on Instagram." },
+      { "node": "capture", "edgeFrom": "instagram", "caption": "Its numbers are saved every day and feed the reels that come next." }
+    ]
+  }
+}

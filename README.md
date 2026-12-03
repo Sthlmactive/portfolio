@@ -12,7 +12,7 @@ Components, `/llms.txt`, the structured data, the sitemap and the share images a
 
 ### Add a build
 
-Add an entry to the right group in `site.builds.groups` (`The AI company`, `Ventures` or `Tools`). Numbering continues across groups automatically.
+Add an entry to the right group in `site.builds.groups` (`Builds` or `Ventures`). Numbering continues across groups automatically.
 
 ```ts
 {

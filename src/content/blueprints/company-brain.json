@@ -1,0 +1,45 @@
+{
+  "id": "companyBrain",
+  "title": "Company brain",
+  "summary": "Everything the company knows, in three layers: an archive of everything that arrived exactly as it arrived, a ledger of dated statements that each point to the words they came from, and short pages per topic showing what is true today. Me, my AI assistants and every agent read it through the same door, so everyone gets the same answer, with its source.",
+  "caption": "The decisions that keep it true: nothing edited, everything sourced.",
+  "nodes": [
+    { "id": "sources", "label": "Sources", "sub": "Mail and meetings", "level": 2, "why": "Emails, meeting transcripts, CRM events, documents and agent runs flow in through connectors that all produce the same envelope, so a new source takes hours, not weeks." },
+    { "id": "gate", "label": "The gate", "sub": "Before storing", "level": 2, "why": "Everything passes a gate first: secrets and login codes are removed, and invoices are reduced to facts." },
+    { "id": "archive", "label": "Archive", "sub": "Never edited", "level": 2, "why": "Everything is kept exactly as it arrived. A change is stored as a new item, so history is kept even for systems that forget." },
+    { "id": "ledger", "label": "Ledger", "sub": "Dated statements", "level": 2, "why": "Facts, decisions, rules and promises are pulled out as dated statements, each pointing to the exact words it came from." },
+    { "id": "review", "label": "My review", "sub": "Only what needs me", "level": 2, "why": "AI proposes statements, rules decide, and only the uncertain ones come to me. It fixes safe things itself and never rewrites the truth on its own." },
+    { "id": "now", "label": "Now pages", "sub": "One page a topic", "level": 2, "why": "A short readable page per topic, written from what is true today and rebuilt whenever the ledger changes." },
+    { "id": "door", "label": "One door", "sub": "Same tools for all", "level": 2, "why": "Me, my AI assistants and every agent read the brain through the same tools, so everyone gets the same answer." },
+    { "id": "agents", "label": "Every agent", "sub": "Same briefing", "level": 2, "why": "Each agent starts every run by reading its company briefing here instead of its own copy." },
+
+    { "id": "live", "label": "Live state", "sub": "Read, never copied", "level": 3, "why": "CRM stages and inbox labels are read live from their home systems when asked, never stored twice." },
+    { "id": "cited", "label": "Cited answers", "sub": "No line, no claim", "level": 3, "why": "Every sentence in an answer must name the lines it rests on. A sentence with no source is dropped, and when the brain does not know, it says so." },
+    { "id": "newHire", "label": "New hire test", "sub": "Graded answers", "level": 3, "why": "The brain is tested like a new employee: questions with known answers, graded automatically, to prove an agent can learn the business from it alone." }
+  ],
+  "edges": [
+    { "from": "sources", "to": "gate", "level": 2 },
+    { "from": "gate", "to": "archive", "level": 2 },
+    { "from": "archive", "to": "ledger", "level": 2 },
+    { "from": "review", "to": "ledger", "level": 2 },
+    { "from": "ledger", "to": "now", "level": 2 },
+    { "from": "now", "to": "door", "level": 2 },
+    { "from": "door", "to": "agents", "level": 2 },
+
+    { "from": "live", "to": "door", "level": 3 },
+    { "from": "cited", "to": "door", "level": 3 },
+    { "from": "newHire", "to": "agents", "level": 3 }
+  ],
+  "trace": {
+    "title": "Follow one meeting",
+    "steps": [
+      { "node": "sources", "edgeFrom": null, "caption": "A meeting ends and its transcript arrives with the day's meetings." },
+      { "node": "gate", "edgeFrom": "sources", "caption": "The gate strips anything secret before it is stored." },
+      { "node": "archive", "edgeFrom": "gate", "caption": "The transcript is kept exactly as it was said." },
+      { "node": "ledger", "edgeFrom": "archive", "caption": "Decisions and facts from it become dated statements, each with the exact quote." },
+      { "node": "now", "edgeFrom": "ledger", "caption": "The topic pages update to what is true today." },
+      { "node": "door", "edgeFrom": "now", "caption": "Anyone who asks gets the same answer, with its source." },
+      { "node": "agents", "edgeFrom": "door", "caption": "Every agent starts its next run knowing what was decided." }
+    ]
+  }
+}
