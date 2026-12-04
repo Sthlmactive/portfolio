@@ -8,15 +8,17 @@ import FloatingIsland from "@/components/FloatingIsland";
 import { Analytics } from "@vercel/analytics/next";
 import JsonLd from "@/components/JsonLd";
 import { site } from "@/content/site";
+import { PAGE_LOADER_FLAG } from "@/lib/loaderFlag";
 import { pageMetadata } from "@/lib/metadata";
 import { sharedGraph } from "@/lib/structuredData";
 
-// Runs before first paint: skip the loader (and reveal the hero immediately)
-// when it has already played this session, or when reduced motion is preferred.
-// Prevents any flash of the loader on those loads. On the home page the agent
-// orbit (AgentOrbit) is the intro instead: the loader is hidden, `orbit-intro`
-// marks the load, and the orbit reveals the hero itself.
-const noFlashScript = `(function(){try{var d=document.documentElement;var skip=sessionStorage.getItem('oskar_loader')||window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(skip){d.classList.add('hero-revealed','loader-done');}else if(location.pathname==='/'){d.classList.add('loader-done','orbit-intro');}}catch(e){}})();`;
+// Runs before first paint. Other pages: skip the loader (and reveal the hero
+// immediately) when it has already played this session, or when reduced
+// motion is preferred, so the loader never flashes on those loads. The home
+// page never reads the session flag: the agent orbit (AgentOrbit) is its
+// intro and plays on every load, so the loader is hidden, `orbit-intro` marks
+// the load, and the orbit reveals the hero itself. Reduced motion skips it.
+const noFlashScript = `(function(){try{var d=document.documentElement;var home=location.pathname==='/';var skip=(!home&&sessionStorage.getItem('${PAGE_LOADER_FLAG}'))||window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(skip){d.classList.add('hero-revealed','loader-done');}else if(home){d.classList.add('loader-done','orbit-intro');}}catch(e){}})();`;
 
 const archivo = Archivo({
   variable: "--font-archivo",

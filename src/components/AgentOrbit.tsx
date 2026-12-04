@@ -1,20 +1,28 @@
 "use client";
 
-import { Fragment, useEffect, useRef, type CSSProperties } from "react";
+import {
+  Fragment,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  type CSSProperties,
+} from "react";
 import Image from "next/image";
 import { site } from "@/content/site";
+import { PAGE_LOADER_FLAG } from "@/lib/loaderFlag";
 
 // The home page intro. A flat row of agent cards pops in at the centre,
 // curls into a ring and spins, then opens into a wide ellipse that keeps
 // turning slowly behind the hero. One requestAnimationFrame loop writes every
 // style straight to the elements: no React state changes per frame.
 //
-// Whether the intro plays is decided before first paint by the inline script
-// in the layout: it puts `orbit-intro` on <html> for the first home visit of a
-// session. Otherwise (seen this session, or arriving from another page) the
-// cards rest in the ellipse and keep turning; with reduced motion they rest
-// still. The hero is held hidden until `hero-revealed` lands on <html>, which
-// this component adds at 2.1s.
+// The intro plays every time the home page is shown: on every full load (the
+// layout's pre-paint script puts `orbit-intro` on <html>) and on every client
+// side navigation back to it (this component puts <html> back in that state
+// before paint, see the layout effect). Each mount starts from 0s. With
+// reduced motion the cards rest still in the ellipse instead. The hero is held
+// hidden until `hero-revealed` lands on <html>, which this component adds at
+// 2.1s.
 
 const { orbit } = site;
 
@@ -138,10 +146,17 @@ export default function AgentOrbit() {
   const wordRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const labelRefs = useRef<(HTMLSpanElement | null)[]>([]);
-  // Survives React's development remount, so the intro carries on from where
-  // it was instead of restarting or being skipped.
-  const startRef = useRef<number | null>(null);
   const mountedRef = useRef(false);
+
+  // Before paint, put <html> in the same state a full home load starts in, so
+  // a client side navigation back here replays the intro with the hero hidden
+  // from the first frame. A no-op on full loads (the layout script did it).
+  useLayoutEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const root = document.documentElement;
+    root.classList.remove("hero-revealed");
+    root.classList.add("orbit-intro", "loader-done");
+  }, []);
 
   useEffect(() => {
     const layer = layerRef.current;
@@ -149,23 +164,27 @@ export default function AgentOrbit() {
     const byline = bylineRef.current;
     if (!layer || !above || !byline) return;
     mountedRef.current = true;
+    let active = true; // this mount only; a remount gets its own
 
     const root = document.documentElement;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const intro =
-      !reduced &&
-      root.classList.contains("orbit-intro") &&
-      !root.classList.contains("hero-revealed");
+    // Every mount plays the intro from the start, unless motion is reduced.
+    const intro = !reduced;
+
+    // Clear what an earlier run may have left on the text, then show or hide it.
+    for (const el of [above, byline]) {
+      el.style.visibility = "";
+      el.style.display = intro ? "" : "none";
+    }
 
     if (intro) {
+      // Read only by the loader on the other pages, so a later full load of
+      // one of them skips its loader, as it always has after this intro.
       try {
-        sessionStorage.setItem("oskar_loader", "1");
+        sessionStorage.setItem(PAGE_LOADER_FLAG, "1");
       } catch {
-        // private mode etc.: the intro still plays this load
+        // private mode etc.: nothing to remember
       }
-    } else {
-      above.style.display = "none";
-      byline.style.display = "none";
     }
 
     const words = wordRefs.current;
@@ -204,7 +223,7 @@ export default function AgentOrbit() {
       byFont = parseFloat(getComputedStyle(byline).fontSize) || 11;
     };
     measure();
-    document.fonts?.ready.then(() => mountedRef.current && measure());
+    document.fonts?.ready.then(() => active && measure());
 
     let angle = 0;
     let revealed = !intro;
@@ -380,16 +399,16 @@ export default function AgentOrbit() {
       still();
       window.addEventListener("resize", still);
       return () => {
+        active = false;
         mountedRef.current = false;
         window.removeEventListener("resize", still);
       };
     }
 
-    const now0 = performance.now();
-    if (intro) startRef.current ??= now0;
-    const start = intro ? (startRef.current ?? now0) : now0;
+    // A fresh clock for this mount: the intro always starts at 0s.
+    const start = performance.now();
     let offset = 0; // seconds added by a skip
-    let last = now0;
+    let last = start;
     let raf = 0;
 
     const timeAt = (now: number) => (now - start) / 1000 + offset;
@@ -405,25 +424,17 @@ export default function AgentOrbit() {
     const removeSkip = () => {
       skipEvents.forEach((type) => window.removeEventListener(type, skip));
     };
-    if (intro) {
-      skipEvents.forEach((type) =>
-        window.addEventListener(type, skip, { passive: true }),
-      );
-    }
+    skipEvents.forEach((type) =>
+      window.addEventListener(type, skip, { passive: true }),
+    );
 
     const tick = (now: number) => {
       const dt = Math.min(now - last, 50) / 1000;
       last = now;
-      if (intro) {
-        const t = timeAt(now);
-        if (t >= SKIP_TO) removeSkip();
-        angle += spinSpeed(t) * dt;
-        draw(t, 1);
-      } else {
-        // Resting: already in the ellipse, turning slowly; fade in once.
-        angle += SPIN_REST * dt;
-        draw(REST, easeOutCubic(clamp01((now - start) / 800)));
-      }
+      const t = timeAt(now);
+      if (t >= SKIP_TO) removeSkip();
+      angle += spinSpeed(t) * dt;
+      draw(t, 1);
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
@@ -431,6 +442,7 @@ export default function AgentOrbit() {
     window.addEventListener("resize", measure);
 
     return () => {
+      active = false;
       mountedRef.current = false;
       cancelAnimationFrame(raf);
       removeSkip();

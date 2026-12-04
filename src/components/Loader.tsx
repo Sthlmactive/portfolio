@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { site } from "@/content/site";
+import { PAGE_LOADER_FLAG } from "@/lib/loaderFlag";
 
 // Timing: hold the curtain ~1.1s while "OSKAR TANG" rises, then wipe up
 // over ~1s. The hero's letter-reveal is triggered at the wipe moment via
@@ -23,7 +24,7 @@ export default function Loader() {
     }
 
     try {
-      sessionStorage.setItem("oskar_loader", "1");
+      sessionStorage.setItem(PAGE_LOADER_FLAG, "1");
     } catch {
       // ignore (private mode etc.) — loader still plays once this load
     }
