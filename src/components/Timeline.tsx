@@ -219,10 +219,12 @@ export default function Timeline() {
                   ))}
                 </p>
               )}
-              <p className="tl-status reveal" style={d(REVEAL_DELAYS.status)}>
-                <span className="tl-status-dot" aria-hidden="true" />
-                {ch.status}
-              </p>
+              {ch.status && (
+                <p className="tl-status reveal" style={d(REVEAL_DELAYS.status)}>
+                  <span className="tl-status-dot" aria-hidden="true" />
+                  {ch.status}
+                </p>
+              )}
               {ch.buildsCta && (
                 // Reveal wrapper keeps .reveal's transition off the link, so
                 // the link's own border-color hover transition stays intact.

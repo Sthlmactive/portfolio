@@ -18,7 +18,7 @@ const itemList = {
     item: {
       "@type": "CreativeWork",
       name: build.name,
-      description: build.description,
+      description: build.jsonLdDescription ?? build.description,
       dateCreated: build.year,
       creator: { "@id": personId },
       ...(build.links[0] ? { url: build.links[0].href } : {}),

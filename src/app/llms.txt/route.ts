@@ -4,6 +4,7 @@ import {
   site,
   type AgentNode,
   type Build,
+  type Chapter,
 } from "@/content/site";
 
 // /llms.txt: a plain markdown summary of the site for language models,
@@ -14,6 +15,16 @@ function buildLine(build: Build): string {
   const status = (build.statusLabel ?? build.status).toLowerCase();
   const link = build.links[0] ? ` ${build.links[0].href}` : "";
   return `- ${build.name} (${build.year}, ${status}): ${build.description}${link}`;
+}
+
+// One bullet per Story chapter, in page order, with the page's own copy.
+function chapterLine(ch: Chapter): string {
+  const name = ch.lines.join(ch.joinLines ? "" : " ");
+  const meta = [ch.index, ch.status].filter(Boolean).join(", ");
+  const text = [ch.desc, ch.proof, ...(ch.links ?? []).map((l) => l.href)]
+    .filter(Boolean)
+    .join(" ");
+  return `- ${name} (${meta}): ${text}`;
 }
 
 // One markdown bullet per node, indented by depth, every level included.
@@ -34,6 +45,10 @@ function render(): string {
     "## Who I am",
     "",
     site.summary,
+    "",
+    "## Story",
+    "",
+    ...site.chapters.map(chapterLine),
     "",
     // One section per group, in page order (Builds, then Ventures), so every
     // build is listed exactly once.

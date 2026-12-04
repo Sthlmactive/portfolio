@@ -3,8 +3,11 @@ import type { site } from "@/content/site";
 
 type PageKey = keyof typeof site.pages;
 
-// The files that make up each page, beyond the shared copy in site.ts. A page
-// counts as modified when the last commit touching any of them was made.
+// The copy for every page lives here, so a copy change dates every page.
+const SITE_COPY = "src/content/site.ts";
+
+// The files that make up each page, on top of SITE_COPY. A page counts as
+// modified when the last commit touching any of them was made.
 const PAGE_SOURCES: Record<PageKey, string[]> = {
   home: [
     "src/app/page.tsx",
@@ -37,7 +40,7 @@ export function pageLastModified(page: PageKey): string {
   try {
     const out = execFileSync(
       "git",
-      ["log", "-1", "--format=%cI", "--", ...PAGE_SOURCES[page]],
+      ["log", "-1", "--format=%cI", "--", SITE_COPY, ...PAGE_SOURCES[page]],
       { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] },
     ).trim();
     if (out) date = new Date(out).toISOString();

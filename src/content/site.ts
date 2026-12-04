@@ -27,7 +27,8 @@ export type Chapter = {
   desc: string;
   /** Optional proof line, rendered under the description. */
   proof?: string;
-  status: string;
+  /** Optional status line; leave out to show none. */
+  status?: string;
   year: string;
   links?: SiteLink[];
   /** Shows the "See all builds" link under the chapter. */
@@ -42,6 +43,11 @@ export type Build = {
   teaser: string;
   /** Longer line, revealed on hover (desktop) or tap (touch). */
   description: string;
+  /**
+   * Objective, third person version of `description` for structured data only,
+   * when the visible copy is written in the first person. Never shown.
+   */
+  jsonLdDescription?: string;
   /** Tags, display is capped to the first 4. */
   stack: string[];
   year: string;
@@ -236,20 +242,22 @@ export const site = {
       ],
     },
     {
-      index: "02 · 2026",
-      lines: ["GTM", "ENGINEER"],
-      desc: "Our AI head of outbound. Every weekday it scans the market for companies that just became a fit and writes personal outreach for each one.",
-      status: "Live · Internal Use",
+      index: "02 · 2026 → now",
+      lines: ["Sthlmactive"],
+      desc: "An experiment: the first professional network and education platform run entirely by AI.",
+      proof: "Preparing the world for AGI.",
+      status: "Live",
       year: "2026",
+      links: [
+        { label: "www.sthlmactive.com", href: "https://www.sthlmactive.com" },
+      ],
     },
     {
-      index: "03 · Since 2024",
-      lines: ["STHLMACTIVE"],
-      desc: "The network for the next generation of AI builders, run by an AI CEO.",
+      index: "03 · 2024",
+      lines: ["Sthlmactive V1"],
+      desc: "Creating buying power for SMEs on software, so even small companies get the best tools at a better price.",
       proof: "Founded at 20. Covered by Dagens Industri.",
-      status: "Live",
       year: "2024",
-      links: [{ label: "www.sthlmactive.com", href: "https://sthlmactive.com" }],
     },
     {
       index: "04 · 2024",
@@ -544,6 +552,8 @@ export const site = {
             teaser: "Build your startup without a developer.",
             description:
               "My own community platform, built from scratch, where founders without a developer learn to build with AI tools. A classroom, perks in partnership with Sthlmactive, and missions where members use what they learn to get paid.",
+            jsonLdDescription:
+              "A community platform, built from scratch, where founders without a developer learn to build with AI tools. A classroom, perks in partnership with Sthlmactive, and missions where members use what they learn to get paid.",
             stack: ["NEXT.JS", "SUPABASE", "STRIPE"],
             year: "2026",
             status: "LIVE",

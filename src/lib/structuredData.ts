@@ -1,4 +1,10 @@
-import { absoluteUrl, site, type PageMeta } from "@/content/site";
+import {
+  absoluteUrl,
+  allBuilds,
+  site,
+  type Chapter,
+  type PageMeta,
+} from "@/content/site";
 
 // Schema.org structured data, generated from the content file. The root layout
 // renders the shared graph (Person, Organizations, WebSite) on every page;
@@ -9,6 +15,54 @@ export const websiteId = absoluteUrl("/#website");
 export const orgId = (url: string) => `${url}/#organization`;
 
 type Node = Record<string, unknown>;
+
+// Lookups into the page copy. They throw at build time, so a renamed chapter
+// or build fails the build instead of silently dropping data.
+function chapter(name: string): Chapter {
+  const ch = site.chapters.find(
+    (c) => c.lines.join(c.joinLines ? "" : " ") === name,
+  );
+  if (!ch) throw new Error(`structuredData: no Story chapter "${name}"`);
+  return ch;
+}
+
+function build(name: string) {
+  const b = allBuilds.find((x) => x.name === name);
+  if (!b) throw new Error(`structuredData: no build "${name}"`);
+  return b;
+}
+
+const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+
+// description and foundingDate per organization, from the Story chapters and
+// the Ventures builds.
+function orgDetails(name: string): { description: string; foundingDate: string } {
+  switch (name) {
+    case "BackingNordics": {
+      const ch = chapter("BackingNordics");
+      return { description: ch.desc, foundingDate: ch.year };
+    }
+    case "Sthlmactive": {
+      const now = chapter("Sthlmactive");
+      const v1 = chapter("Sthlmactive V1");
+      // "Creating buying power for SMEs on software, so even …" → its first clause.
+      const v1Line = `Started in ${v1.year}, ${lowerFirst(v1.desc.split(",")[0])}.`;
+      return {
+        description: [now.desc, now.proof, v1Line].filter(Boolean).join(" "),
+        foundingDate: v1.year,
+      };
+    }
+    case "Cohortz": {
+      const b = build("Cohortz");
+      return {
+        description: b.jsonLdDescription ?? b.description,
+        foundingDate: b.year,
+      };
+    }
+    default:
+      throw new Error(`structuredData: no details for organization "${name}"`);
+  }
+}
 
 export function graph(...nodes: Node[]) {
   return { "@context": "https://schema.org", "@graph": nodes };
@@ -39,6 +93,7 @@ export const sharedGraph = graph(
     "@id": orgId(org.url),
     name: org.name,
     url: org.url,
+    ...orgDetails(org.name),
     founder: { "@id": personId },
   })),
   {
