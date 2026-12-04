@@ -1,6 +1,6 @@
 {
   "id": "intelligentInbox",
-  "title": "Intelligent inbox",
+  "title": "AI native inbox",
   "summary": "An email system built for outbound sales across three mailboxes. A background worker keeps every mailbox in sync, an AI model labels and summarises each reply to outreach, and only conversations that need an answer reach the inbox. Cold follow ups, paced sending and safety checks run on their own, and interested replies go to the CRM in one click.",
   "caption": "The decisions that keep it safe: checks, limits and memory.",
   "nodes": [

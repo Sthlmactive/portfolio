@@ -279,6 +279,58 @@ body {
   text-align: center;
 }
 
+/* "See the builds": a quiet text link centred under the form. Type matches
+   the hero kicker ("Founder · Stockholm · 21") exactly: same mono, size,
+   tracking, uppercase and muted colour. On hover or keyboard focus the text
+   brightens and the arrow slides right. No underline, background or border. */
+.hero-builds-link {
+  --hbl-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  /* About 40px from the form at desktop (32px at phone width, below). */
+  margin-top: 40px;
+  font-family: var(--font-space-mono), ui-monospace, monospace;
+  font-size: clamp(10px, 1vw, 12px);
+  text-transform: uppercase;
+  letter-spacing: 0.34em;
+  /* Like the kicker: the tracking adds space after the last glyph, so the
+     same amount on the left keeps the label optically centred. */
+  padding-left: 0.34em;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: 2px;
+  transition: color 0.2s var(--hbl-ease);
+}
+
+.hero-builds-link-arrow {
+  transition: transform 0.2s var(--hbl-ease);
+}
+
+.hero-builds-link:hover,
+.hero-builds-link:focus-visible {
+  color: var(--bone);
+}
+
+.hero-builds-link:hover .hero-builds-link-arrow,
+.hero-builds-link:focus-visible .hero-builds-link-arrow {
+  transform: translateX(4px);
+}
+
+/* Same ring as the site's other focus styles (the island button). */
+.hero-builds-link:focus-visible {
+  outline: 2px solid var(--bone);
+  outline-offset: 3px;
+}
+
+@media (max-width: 639.98px) {
+  .hero-builds-link {
+    margin-top: 32px;
+  }
+}
+
 /* Below desktop the pair stacks full width. flex stays off here on purpose:
    a flex-basis of 0 in a column would collapse the field heights to nothing. */
 @media (max-width: 1023.98px) {
@@ -414,6 +466,11 @@ body {
   .fade-rise {
     animation: none;
     opacity: 1;
+    transform: none;
+  }
+  /* Colour still changes; the arrow stays put. */
+  .hero-builds-link:hover .hero-builds-link-arrow,
+  .hero-builds-link:focus-visible .hero-builds-link-arrow {
     transform: none;
   }
   .swipe-bar::after {

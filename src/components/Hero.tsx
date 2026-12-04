@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import Link from "next/link";
 import EmailCapture from "@/components/EmailCapture";
 import { site } from "@/content/site";
 
@@ -22,6 +23,17 @@ export default function Hero() {
         </h1>
 
         <EmailCapture delay={1.05} />
+
+        <Link
+          className="hero-builds-link fade-rise"
+          style={delay(1.15)}
+          href={site.hero.buildsLink.href}
+        >
+          {site.hero.buildsLink.label}
+          <span className="hero-builds-link-arrow" aria-hidden="true">
+            →
+          </span>
+        </Link>
       </div>
     </section>
   );

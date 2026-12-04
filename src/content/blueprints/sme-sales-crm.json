@@ -1,0 +1,43 @@
+{
+  "id": "smeCrm",
+  "title": "SME sales CRM",
+  "summary": "A live sales board for a small sales team. Companies are picked from a lead list, worked through mail, call and SMS steps with every touch logged, and end as won or not interested. Won customers come back on the list before their contract ends, and the whole team sees every move live.",
+  "caption": "The decisions that keep a team fast: live board, undo on everything, nothing forgotten.",
+  "nodes": [
+    { "id": "leadList", "label": "Lead list", "sub": "Companies to call", "level": 2, "why": "Companies come from a lead list, checked by their Swedish organisation number, and one click turns an entry into a lead." },
+    { "id": "untouched", "label": "Not touched", "sub": "Waiting to start", "level": 2, "why": "Every company not yet worked sits in its own column, so nothing is forgotten." },
+    { "id": "cadence", "label": "Cadence", "sub": "Mail, call, SMS", "level": 2, "why": "Each lead moves through mail, call and SMS steps on a set rhythm, so the next touch is always clear." },
+    { "id": "touches", "label": "Every touch", "sub": "What happened", "level": 2, "why": "Every call, mail and SMS is logged with what happened, on the lead's own timeline." },
+    { "id": "outcome", "label": "Outcome", "sub": "Won or not", "level": 2, "why": "A lead ends as won or not interested, listed by what needs action first." },
+    { "id": "renewal", "label": "Call again", "sub": "Before renewal", "level": 2, "why": "A won customer comes back on the list well before the contract ends, so a renewal is never missed." },
+    { "id": "database", "label": "Database", "sub": "Every change", "level": 2, "why": "Leads, touches and log entries are stored with access rules on every row." },
+    { "id": "board", "label": "Live board", "sub": "Whole team, live", "level": 2, "why": "Everyone sees the same board update live as colleagues move leads, filtered by owner." },
+
+    { "id": "undo", "label": "Undo everywhere", "sub": "Every move", "level": 3, "why": "Every move, drag or menu action offers undo, and deleted leads go to a trash first." },
+    { "id": "inviteOnly", "label": "Invite only", "sub": "Gate in database", "level": 3, "why": "Only listed emails can sign in, and the database itself enforces it on every row, not just the login form." },
+    { "id": "keyboard", "label": "Keyboard first", "sub": "Fast to work", "level": 3, "why": "Every card action has a keyboard shortcut, so a seller can work the board without the mouse." }
+  ],
+  "edges": [
+    { "from": "leadList", "to": "untouched", "level": 2 },
+    { "from": "untouched", "to": "cadence", "level": 2 },
+    { "from": "cadence", "to": "outcome", "level": 2 },
+    { "from": "outcome", "to": "renewal", "level": 2 },
+    { "from": "cadence", "to": "touches", "level": 2 },
+    { "from": "touches", "to": "database", "level": 2 },
+    { "from": "database", "to": "board", "level": 2 },
+
+    { "from": "undo", "to": "board", "level": 3 },
+    { "from": "inviteOnly", "to": "database", "level": 3 },
+    { "from": "keyboard", "to": "board", "level": 3 }
+  ],
+  "trace": {
+    "title": "Follow one lead",
+    "steps": [
+      { "node": "leadList", "edgeFrom": null, "caption": "A company is picked from the lead list and added as a lead." },
+      { "node": "untouched", "edgeFrom": "leadList", "caption": "It waits in Not touched until someone starts." },
+      { "node": "cadence", "edgeFrom": "untouched", "caption": "It moves through the mail, call and SMS steps." },
+      { "node": "outcome", "edgeFrom": "cadence", "caption": "The customer says yes and the lead is marked won." },
+      { "node": "renewal", "edgeFrom": "outcome", "caption": "Before the contract ends, it is back on the list to call again." }
+    ]
+  }
+}

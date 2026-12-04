@@ -1,0 +1,39 @@
+{
+  "id": "linkedinBridge",
+  "title": "LinkedIn to CRM bridge",
+  "summary": "A private browser extension that reads the LinkedIn pages I already have open and logs every invite, message and reply into the CRM, matched to the right person, so LinkedIn outreach counts next to email. A private hub that can forward the same data to any CRM is built and waiting.",
+  "caption": "The decisions that keep it clean: only what I open, only what I track, sent once.",
+  "nodes": [
+    { "id": "pages", "label": "LinkedIn pages", "sub": "Already open", "level": 2, "why": "It reads only the LinkedIn pages I already have open." },
+    { "id": "extension", "label": "Browser extension", "sub": "Never published", "level": 2, "why": "A private extension, loaded by hand and never published, that watches invites, messages and replies." },
+    { "id": "identity", "label": "Identity match", "sub": "Two kinds of id", "level": 2, "why": "LinkedIn chats link only to a hidden member id, so the extension learns which public profile belongs to which id and sends both." },
+    { "id": "events", "label": "Outreach events", "sub": "Invites, replies", "level": 2, "why": "Each invite, message and reply becomes one event, sent once, from the day I start tracking." },
+    { "id": "crm", "label": "CRM", "sub": "Counts like email", "level": 2, "why": "The CRM logs LinkedIn outreach next to email, so the funnel shows every channel." },
+    { "id": "hub", "label": "Bridge hub", "sub": "Any CRM, next", "level": 2, "why": "A private hub that stores people and conversations and will forward them to any CRM. It is built and waiting until the extension is proven." },
+
+    { "id": "trackFrom", "label": "Track from", "sub": "Starts when I say", "level": 3, "why": "Nothing before the day I choose is logged, and people the CRM does not track are skipped unless I click Track." },
+    { "id": "confirmedOnly", "label": "Confirmed only", "sub": "No false invites", "level": 3, "why": "An invite is only logged once LinkedIn shows it as sent, never on a click alone." },
+    { "id": "lockedHub", "label": "Locked hub", "sub": "Key and origin", "level": 3, "why": "The hub accepts requests only with its secret key and only from the extension, and its database is closed to everything else." }
+  ],
+  "edges": [
+    { "from": "pages", "to": "extension", "level": 2 },
+    { "from": "extension", "to": "identity", "level": 2 },
+    { "from": "identity", "to": "events", "level": 2 },
+    { "from": "events", "to": "crm", "level": 2 },
+    { "from": "extension", "to": "hub", "level": 2 },
+
+    { "from": "trackFrom", "to": "events", "level": 3 },
+    { "from": "confirmedOnly", "to": "events", "level": 3 },
+    { "from": "lockedHub", "to": "hub", "level": 3 }
+  ],
+  "trace": {
+    "title": "Follow one reply",
+    "steps": [
+      { "node": "pages", "edgeFrom": null, "caption": "A prospect replies to me on LinkedIn." },
+      { "node": "extension", "edgeFrom": "pages", "caption": "The extension sees the reply in the conversation I have open." },
+      { "node": "identity", "edgeFrom": "extension", "caption": "It works out exactly who the person is." },
+      { "node": "events", "edgeFrom": "identity", "caption": "The reply becomes one outreach event, sent once." },
+      { "node": "crm", "edgeFrom": "events", "caption": "The CRM logs it next to the email replies." }
+    ]
+  }
+}

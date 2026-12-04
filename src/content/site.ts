@@ -128,6 +128,8 @@ export const site = {
     button: "Follow along",
     success: "You're in.",
     error: "Something went wrong. Try again.",
+    /** Quiet text link under the form, home page only. */
+    buildsLink: { label: "See the builds", href: "/builds" },
   },
 
   pages: {
@@ -284,7 +286,7 @@ export const site = {
         label: "Builds",
         builds: [
           {
-            name: "Intelligent inbox",
+            name: "AI native inbox",
             teaser: "Sorts the email so I only see what needs me.",
             description:
               "My own email app across three mailboxes. It surfaces what needs attention, labels every reply, tracks every outreach conversation and follow up, and sends warm leads to the CRM with one click.",
@@ -296,7 +298,7 @@ export const site = {
             blueprint: "intelligentInbox",
           },
           {
-            name: "Intelligent CRM",
+            name: "AI native CRM",
             teaser: "Every lead, every company, and what happens next.",
             description:
               "Our own agentic CRM. It holds the whole market we sell to with a live status for every company, researches new leads by itself and pulls in meeting notes automatically, so the next step is always clear.",
@@ -308,7 +310,7 @@ export const site = {
             blueprint: "intelligentCrm",
           },
           {
-            name: "Viral reel engine",
+            name: "Agentic content and social growth",
             teaser: "Finds viral reels and remakes them as our own.",
             description:
               "It finds reels that went far beyond their creator's normal reach, then remakes them cut for cut with our own script, character, voice and music, across several Instagram accounts. It learns from what performs and builds the next reels from the winners.",
@@ -318,42 +320,6 @@ export const site = {
             statusLabel: "LIVE / INTERNAL USE",
             links: [],
             blueprint: "viralReelEngine",
-          },
-          {
-            name: "Applicant tracking",
-            teaser: "Every applicant, from careers page to decision.",
-            description:
-              "Our own applicant tracking system. Applications from the BackingNordics careers pages land in it automatically.",
-            stack: [],
-            year: "2026",
-            status: "LIVE",
-            statusLabel: "LIVE / INTERNAL USE",
-            links: [],
-            blueprint: "applicantTracking",
-          },
-          {
-            name: "Booking page",
-            teaser: "Book a meeting with me.",
-            description:
-              "My own booking page. It reads my calendar live, offers different meeting types and sends reminders.",
-            stack: [],
-            year: "2026",
-            status: "LIVE",
-            links: [{ label: "LIVE", href: BOOKING_URL }],
-            blueprint: "bookingPage",
-          },
-          {
-            name: "The voice to text AI",
-            teaser: "Talk and it writes. Nothing leaves the machine.",
-            description:
-              "Turns speech into clear, polished writing in every app on the Mac. Built on Apple Intelligence, so it runs on the machine.",
-            stack: [],
-            year: "2026",
-            status: "LIVE",
-            statusLabel: "LIVE / INTERNAL USE",
-            links: [],
-            repo: "private",
-            blueprint: "voiceToText",
           },
           {
             name: "Content research engine",
@@ -424,6 +390,88 @@ export const site = {
             statusLabel: "LIVE / INTERNAL USE",
             links: [],
             blueprint: "marketingDept",
+          },
+          {
+            name: "Applicant tracking",
+            teaser: "Every applicant, from careers page to decision.",
+            description:
+              "Our own applicant tracking system. Applications from the BackingNordics careers pages land in it automatically.",
+            stack: [],
+            year: "2026",
+            status: "LIVE",
+            statusLabel: "LIVE / INTERNAL USE",
+            links: [],
+            blueprint: "applicantTracking",
+          },
+          {
+            name: "Booking page",
+            teaser: "Book a meeting with me.",
+            description:
+              "My own booking page. It reads my calendar live, offers different meeting types and sends reminders.",
+            stack: [],
+            year: "2026",
+            status: "LIVE",
+            links: [{ label: "LIVE", href: BOOKING_URL }],
+            blueprint: "bookingPage",
+          },
+          {
+            name: "The voice to text AI",
+            teaser: "Talk and it writes. Nothing leaves the machine.",
+            description:
+              "Turns speech into clear, polished writing in every app on the Mac. Built on Apple Intelligence, so it runs on the machine.",
+            stack: [],
+            year: "2026",
+            status: "LIVE",
+            statusLabel: "LIVE / INTERNAL USE",
+            links: [],
+            repo: "private",
+            blueprint: "voiceToText",
+          },
+          {
+            name: "AI CEO",
+            teaser: "An AI that runs my founder network.",
+            description:
+              "The AI CEO of Sthlmactive. It reviews every application, finds and pitches partners, plans growth and writes a weekly board memo. Nothing leaves without my yes.",
+            stack: [],
+            year: "2026",
+            status: "LIVE",
+            statusLabel: "LIVE / INTERNAL USE",
+            links: [],
+            blueprint: "aiCeo",
+          },
+          {
+            name: "SME sales CRM",
+            teaser: "A live sales board for a small sales team.",
+            description:
+              "A sales CRM in Swedish where every company moves from untouched through mail, call and SMS steps to won, with every touch logged and a reminder to call again before the contract runs out.",
+            stack: [],
+            year: "2026",
+            status: "LIVE",
+            links: [],
+            blueprint: "smeCrm",
+          },
+          {
+            name: "Team performance",
+            teaser: "What each person's work actually moves.",
+            description:
+              "Shows how much each team member moves the company: outcomes first, then the funnel, then activity, with the return on every hire. Leads sync straight from the CRM.",
+            stack: [],
+            year: "2026",
+            status: "LIVE",
+            statusLabel: "LIVE / INTERNAL USE",
+            links: [],
+            blueprint: "teamPerformance",
+          },
+          {
+            name: "LinkedIn to CRM bridge",
+            teaser: "LinkedIn conversations, straight into the CRM.",
+            description:
+              "A private browser extension that logs invites, messages and replies from the LinkedIn pages I already have open into the CRM, so LinkedIn outreach counts like email.",
+            stack: [],
+            year: "2026",
+            status: "BUILDING",
+            links: [],
+            blueprint: "linkedinBridge",
           },
         ],
       },

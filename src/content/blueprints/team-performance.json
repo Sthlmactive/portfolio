@@ -1,0 +1,40 @@
+{
+  "id": "teamPerformance",
+  "title": "Team performance",
+  "summary": "A transparent view of how much each team member's work moves the company. Leads sync one way from the CRM and activity arrives automatically, one set of tested definitions turns it into numbers, and every person sees their results and next steps, with outcomes before activity.",
+  "caption": "The decisions that keep it fair: outcomes first, one definition per number.",
+  "nodes": [
+    { "id": "crm", "label": "CRM leads", "sub": "One way sync", "level": 2, "why": "Leads sync one way from the CRM's board, so the numbers match the CRM and nobody types them twice." },
+    { "id": "activity", "label": "Activity feed", "sub": "From automations", "level": 2, "why": "Activity is logged automatically through a secured endpoint." },
+    { "id": "assistant", "label": "AI lead helper", "sub": "Fills the form", "level": 2, "why": "Paste free text and an AI fills in the lead fields. It never saves on its own." },
+    { "id": "leads", "label": "Lead list", "sub": "Owned per person", "level": 2, "why": "Each person sees the leads they own; the owner sees everyone's." },
+    { "id": "metrics", "label": "Metric engine", "sub": "Outcomes first", "level": 2, "why": "Every number comes from one set of tested definitions: outcomes first, then the funnel, then activity." },
+    { "id": "overview", "label": "Overview", "sub": "Next steps first", "level": 2, "why": "Each person opens on their results for the period and their next steps, overdue first." },
+    { "id": "performance", "label": "Performance", "sub": "Return on hire", "level": 2, "why": "Outcomes, funnel, quality and a trend over recent weeks, plus what each hire returns for what they cost." },
+
+    { "id": "costPrivacy", "label": "Cost privacy", "sub": "Owner only", "level": 3, "why": "Cost based numbers like return on hire are visible to the owner only." },
+    { "id": "inviteOnly", "label": "Invite only", "sub": "One time code", "level": 3, "why": "Only invited members can sign in, with a code by email, and access rules apply to every row." },
+    { "id": "ownSection", "label": "Own section", "sub": "Walled off", "level": 3, "why": "The app lives in its own section of a shared database and never touches anything outside it." }
+  ],
+  "edges": [
+    { "from": "crm", "to": "leads", "level": 2 },
+    { "from": "assistant", "to": "leads", "level": 2 },
+    { "from": "leads", "to": "metrics", "level": 2 },
+    { "from": "activity", "to": "metrics", "level": 2 },
+    { "from": "metrics", "to": "overview", "level": 2 },
+    { "from": "metrics", "to": "performance", "level": 2 },
+
+    { "from": "costPrivacy", "to": "performance", "level": 3 },
+    { "from": "inviteOnly", "to": "overview", "level": 3 },
+    { "from": "ownSection", "to": "leads", "level": 3 }
+  ],
+  "trace": {
+    "title": "Follow one customer",
+    "steps": [
+      { "node": "crm", "edgeFrom": null, "caption": "A lead becomes a customer on the CRM's board." },
+      { "node": "leads", "edgeFrom": "crm", "caption": "It syncs into the owner's lead list." },
+      { "node": "metrics", "edgeFrom": "leads", "caption": "The metric engine counts it as an outcome." },
+      { "node": "performance", "edgeFrom": "metrics", "caption": "It shows up in that person's results and the return on their hire." }
+    ]
+  }
+}

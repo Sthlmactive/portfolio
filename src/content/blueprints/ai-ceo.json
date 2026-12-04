@@ -1,0 +1,48 @@
+{
+  "id": "aiCeo",
+  "title": "AI CEO",
+  "summary": "An AI CEO that runs Sthlmactive against one revenue goal. It plans the week, hands work to its own team of agents for intake, partners, growth and content, and writes a board memo every Monday. It improves its own playbooks from evidence, remembers what earlier runs learned, and everything that leaves the company waits for my approval.",
+  "caption": "The decisions that keep it accountable: one goal, my approval, earned autonomy.",
+  "nodes": [
+    { "id": "northStar", "label": "North star", "sub": "Revenue goal", "level": 2, "why": "Every week the CEO judges its work against one revenue goal for the year, and works backwards from it." },
+    { "id": "playbooks", "label": "Playbooks", "sub": "It rewrites them", "level": 2, "why": "Its strategy for who we target, how we sound and which channels work lives in playbooks it rewrites itself whenever the evidence teaches it something." },
+    { "id": "ceo", "label": "AI CEO", "sub": "Runs the company", "level": 2, "why": "Plans the week, hands work to its team and judges itself on results, not effort." },
+    { "id": "intake", "label": "Intake", "sub": "Scores applicants", "level": 2, "why": "Reads every new application, scores it against the criteria and recommends yes or no with a reason. I make the final call." },
+    { "id": "partners", "label": "Partners", "sub": "Finds who pays", "level": 2, "why": "Researches companies that give real value to young founders, and drafts packages and outreach for them." },
+    { "id": "growth", "label": "Growth", "sub": "Weekly experiments", "level": 2, "why": "Owns member growth: picks the strategy, runs experiments every week and grades them." },
+    { "id": "content", "label": "Content", "sub": "Daily posts", "level": 2, "why": "Turns the growth plan into Instagram posts and reels every weekday, with images and videos made automatically." },
+    { "id": "approvals", "label": "My approvals", "sub": "Nothing sent alone", "level": 2, "why": "Every email, post and partner proposal waits in my approvals inbox. Approving a post publishes it." },
+    { "id": "memo", "label": "Board memo", "sub": "Every Monday", "level": 2, "why": "Every Monday it reports progress against the goal, its experiments, the decisions it needs from me and the changes it wants to its own instructions." },
+
+    { "id": "memory", "label": "Memory", "sub": "Journal, insights", "level": 3, "why": "Every run starts by reading what earlier runs learned and ends by writing a note, so nothing is forgotten between sessions." },
+    { "id": "autonomy", "label": "Autonomy lanes", "sub": "Earned, not given", "level": 3, "why": "It only acts alone in lanes I have opened, and its track record in each lane decides whether that grows." },
+    { "id": "selfReview", "label": "Self review", "sub": "Proposes its rules", "level": 3, "why": "Every Monday it proposes changes to its own instructions, with the evidence. It never edits them itself; I decide." },
+    { "id": "firewall", "label": "Firewall", "sub": "Kept fully apart", "level": 3, "why": "Sthlmactive and BackingNordics are kept fully apart: it never pitches one to the other, and member data is never shared." }
+  ],
+  "edges": [
+    { "from": "northStar", "to": "ceo", "level": 2 },
+    { "from": "playbooks", "to": "ceo", "level": 2 },
+    { "from": "ceo", "to": "intake", "level": 2 },
+    { "from": "ceo", "to": "partners", "level": 2 },
+    { "from": "ceo", "to": "growth", "level": 2 },
+    { "from": "growth", "to": "content", "level": 2 },
+    { "from": "intake", "to": "approvals", "level": 2 },
+    { "from": "partners", "to": "approvals", "level": 2 },
+    { "from": "content", "to": "approvals", "level": 2 },
+    { "from": "ceo", "to": "memo", "level": 2 },
+
+    { "from": "memory", "to": "ceo", "level": 3 },
+    { "from": "selfReview", "to": "memo", "level": 3 },
+    { "from": "autonomy", "to": "approvals", "level": 3 },
+    { "from": "firewall", "to": "partners", "level": 3 }
+  ],
+  "trace": {
+    "title": "Follow one partner",
+    "steps": [
+      { "node": "northStar", "edgeFrom": null, "caption": "The revenue goal says we need more paying partners." },
+      { "node": "ceo", "edgeFrom": "northStar", "caption": "The CEO makes partners this week's focus." },
+      { "node": "partners", "edgeFrom": "ceo", "caption": "The partners agent researches a company that gives founders real value and drafts a package." },
+      { "node": "approvals", "edgeFrom": "partners", "caption": "The outreach waits in my approvals inbox until I say yes." }
+    ]
+  }
+}

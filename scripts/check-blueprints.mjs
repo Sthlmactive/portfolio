@@ -133,7 +133,13 @@ for (const { file, data } of blueprints) {
       fail(`${where}: inline style hides an element: style="${m[1]}"`);
     }
   }
-  if (/\shidden(=|\s|>)/.test(chunk)) fail(`${where}: an element has the hidden attribute`);
+  // Look at attribute names only: drop quoted values first, so text that
+  // merely contains the word "hidden" (a label or explanation) cannot match.
+  for (const tag of chunk.match(/<[a-zA-Z][^>]*>/g) ?? []) {
+    if (/\shidden(\s|=|\/?>)/.test(tag.replace(/="[^"]*"/g, '=""'))) {
+      fail(`${where}: an element has the hidden attribute: ${tag.slice(0, 80)}`);
+    }
+  }
 
   for (const m of chunk.matchAll(/class="([^"]*)"/g)) {
     m[1].split(/\s+/).forEach((c) => c && bpClasses.add(c));

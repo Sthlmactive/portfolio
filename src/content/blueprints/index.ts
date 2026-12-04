@@ -23,6 +23,14 @@ import gtmEngineerData from "./ai-gtm-engineer.json";
 import gtmEngineerLayout from "./ai-gtm-engineer.layout";
 import marketingDeptData from "./ai-marketing-department.json";
 import marketingDeptLayout from "./ai-marketing-department.layout";
+import aiCeoData from "./ai-ceo.json";
+import aiCeoLayout from "./ai-ceo.layout";
+import smeCrmData from "./sme-sales-crm.json";
+import smeCrmLayout from "./sme-sales-crm.layout";
+import teamPerformanceData from "./team-performance.json";
+import teamPerformanceLayout from "./team-performance.layout";
+import linkedinBridgeData from "./linkedin-bridge.json";
+import linkedinBridgeLayout from "./linkedin-bridge.layout";
 
 // Registry of build blueprints. To add one: drop <build>.json and
 // <build>.layout.ts in this folder, register the pair below, then set
@@ -40,6 +48,10 @@ export const blueprints = {
   companyBrain: defineBlueprint(companyBrainData, companyBrainLayout),
   gtmEngineer: defineBlueprint(gtmEngineerData, gtmEngineerLayout),
   marketingDept: defineBlueprint(marketingDeptData, marketingDeptLayout),
+  aiCeo: defineBlueprint(aiCeoData, aiCeoLayout),
+  smeCrm: defineBlueprint(smeCrmData, smeCrmLayout),
+  teamPerformance: defineBlueprint(teamPerformanceData, teamPerformanceLayout),
+  linkedinBridge: defineBlueprint(linkedinBridgeData, linkedinBridgeLayout),
 };
 
 export type BlueprintId = keyof typeof blueprints;
