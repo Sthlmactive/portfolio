@@ -12,8 +12,10 @@ import { pageMetadata } from "@/lib/metadata";
 
 // Runs before first paint: skip the loader (and reveal the hero immediately)
 // when it has already played this session, or when reduced motion is preferred.
-// Prevents any flash of the loader on those loads.
-const noFlashScript = `(function(){try{var skip=sessionStorage.getItem('oskar_loader')||window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(skip){var d=document.documentElement;d.classList.add('hero-revealed','loader-done');}}catch(e){}})();`;
+// Prevents any flash of the loader on those loads. On the home page the agent
+// orbit (AgentOrbit) is the intro instead: the loader is hidden, `orbit-intro`
+// marks the load, and the orbit reveals the hero itself.
+const noFlashScript = `(function(){try{var d=document.documentElement;var skip=sessionStorage.getItem('oskar_loader')||window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(skip){d.classList.add('hero-revealed','loader-done');}else if(location.pathname==='/'){d.classList.add('loader-done','orbit-intro');}}catch(e){}})();`;
 
 const archivo = Archivo({
   variable: "--font-archivo",

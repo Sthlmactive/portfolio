@@ -2957,3 +2957,160 @@ html.hero-revealed .fade-rise {
     transition: none;
   }
 }
+
+/* ===================== Agent orbit (home intro) ===================== */
+
+/* A fixed layer of agent cards. Behind the hero by default (the hero sits one
+   level up, see below); during the intro it covers the whole page, header and
+   island included, on the site's near black. `orbit-intro` is put on <html>
+   before paint by the layout script, `hero-revealed` by AgentOrbit at 2.1s. */
+.agent-orbit {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: layout paint;
+}
+
+html.orbit-intro:not(.hero-revealed) .agent-orbit {
+  z-index: 100;
+  background: var(--ink);
+  /* Clicks land here (and skip ahead), not on the hidden hero links. */
+  pointer-events: auto;
+}
+
+/* Hero above the cards. Positioning only: no size, spacing or text change. */
+.agent-orbit + .hero {
+  position: relative;
+  z-index: 1;
+}
+
+/* Intro text: two big lines above the row ("ONE PERSON", "ENTERPRISE"), same
+   type as the loader's "OSKAR TANG" line, and a small byline below it. Both
+   are anchored at their top centre; JS writes transforms and opacity each
+   frame. */
+.orbit-words {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  white-space: nowrap;
+  transform: translate(-50%, 0);
+  transform-origin: 50% 0;
+  will-change: transform, opacity;
+}
+
+.orbit-word {
+  display: block;
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  font-size: clamp(2.2rem, 9vw, 5.5rem);
+  color: var(--bone);
+  opacity: 0;
+}
+
+/* "BY OSKAR TANG": the hero eyebrow's mono, tracking and colour, at about
+   15px on desktop and never under 11px. */
+.orbit-byline {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  font-family: var(--font-space-mono), ui-monospace, monospace;
+  font-size: clamp(11px, 1.2vw, 15px);
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.34em;
+  /* nudge for the wide tracking so it stays optically centred */
+  padding-left: 0.34em;
+  color: var(--muted);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 0);
+  transform-origin: 50% 0;
+  will-change: transform, opacity;
+}
+
+/* Phones: tighter tracking, so in the ring the byline is never wider than the
+   big lines. Size floor unchanged (11px here, 10px in the ring via JS). */
+@media (max-width: 599.98px) {
+  .orbit-byline {
+    letter-spacing: 0.2em;
+    padding-left: 0.2em;
+  }
+}
+
+/* Cards stay upright; JS sets width, height, transform and opacity directly
+   (not a CSS scale) so the heads stay sharp. */
+.orbit-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  border-radius: 9%;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: linear-gradient(180deg, #17181e 0%, #0f1014 100%);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  will-change: transform, width, height, opacity;
+}
+
+.orbit-head {
+  object-fit: contain;
+  padding: 10% 10% 16%;
+  user-select: none;
+}
+
+/* Small role label, shown by JS only on cards 96px wide or more. */
+.orbit-role {
+  display: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 7%;
+  text-align: center;
+  font-family: var(--font-space-mono), ui-monospace, monospace;
+  font-size: 8px;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* Hero timing after the orbit intro: the same fade up, 0.7s each, staggered
+   0 to 0.45s from the reveal. Only the timing changes. */
+html.orbit-intro .agent-orbit + .hero .fade-rise {
+  animation-duration: 0.7s;
+}
+html.orbit-intro .agent-orbit + .hero .hero-kicker {
+  animation-delay: 0s;
+}
+html.orbit-intro .agent-orbit + .hero .hero-name {
+  animation-delay: 0.15s;
+}
+html.orbit-intro .agent-orbit + .hero .hero-cta {
+  animation-delay: 0.3s;
+}
+html.orbit-intro .agent-orbit + .hero .hero-builds-link {
+  animation-delay: 0.45s;
+}
+
+/* Header and island wait for the hero, then come in with it. */
+html.orbit-intro .site-header {
+  transition: opacity 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+}
+html.orbit-intro:not(.hero-revealed) .site-header {
+  opacity: 0;
+}
+html.orbit-intro:not(.hero-revealed) .island {
+  animation-play-state: paused;
+}

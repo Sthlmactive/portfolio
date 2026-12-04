@@ -118,6 +118,24 @@ export const site = {
 
   loader: { line: "Oskar Tang", foot: "Portfolio · 2026" },
 
+  /**
+   * Home page intro: two big lines above the row of agent cards, a small
+   * byline below it.
+   * Each card shows only its role, never the agent's name. The heads are
+   * exported from the boardroom app into public/agents.
+   */
+  orbit: {
+    above: ["One person", "Enterprise"],
+    byline: "By Oskar Tang",
+    agents: [
+      { role: "Agent · Outbound", head: "/agents/outbound.svg" },
+      { role: "Agent · Inbound", head: "/agents/inbound.svg" },
+      { role: "Agent · Pricing", head: "/agents/pricing.svg" },
+      { role: "Agent · Knowledge", head: "/agents/knowledge.svg" },
+      { role: "Agent · Goals", head: "/agents/goals.svg" },
+    ],
+  },
+
   island: { status: "Available · Stockholm", cta: "Let's talk" },
 
   hero: {
