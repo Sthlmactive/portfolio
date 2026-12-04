@@ -1,7 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import {
+  Fragment,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import { site, type Chapter } from "@/content/site";
 
 type DelayVar = CSSProperties & { "--d"?: string };
@@ -124,11 +130,16 @@ export default function Timeline() {
         <p className="story-eyebrow">The story so far</p>
         <h1 className="story-headline">
           {site.story.headline.map((line, i) => (
-            <span className="tl-mask" key={i}>
-              <span className="tl-line" style={d(i * 0.09)}>
-                {line}
+            // The space keeps extracted text readable ("Sold. Built."); it
+            // renders nothing between the block level lines.
+            <Fragment key={i}>
+              {i > 0 && " "}
+              <span className="tl-mask">
+                <span className="tl-line" style={d(i * 0.09)}>
+                  {line}
+                </span>
               </span>
-            </span>
+            </Fragment>
           ))}
         </h1>
         <div className="story-scroll">
@@ -176,11 +187,14 @@ export default function Timeline() {
               </p>
               <h3 className="tl-name">
                 {ch.lines.map((line, li) => (
-                  <span className="tl-mask" key={li}>
-                    <span className="tl-line" style={d(li * 0.09)}>
-                      {line}
+                  <Fragment key={li}>
+                    {li > 0 && !ch.joinLines && " "}
+                    <span className="tl-mask">
+                      <span className="tl-line" style={d(li * 0.09)}>
+                        {line}
+                      </span>
                     </span>
-                  </span>
+                  </Fragment>
                 ))}
               </h3>
               <p className="tl-desc reveal" style={d(REVEAL_DELAYS.desc)}>

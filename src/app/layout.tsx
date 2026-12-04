@@ -7,8 +7,9 @@ import Header from "@/components/Header";
 import FloatingIsland from "@/components/FloatingIsland";
 import { Analytics } from "@vercel/analytics/next";
 import JsonLd from "@/components/JsonLd";
-import { absoluteUrl, site } from "@/content/site";
+import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
+import { sharedGraph } from "@/lib/structuredData";
 
 // Runs before first paint: skip the loader (and reveal the hero immediately)
 // when it has already played this session, or when reduced motion is preferred.
@@ -38,49 +39,6 @@ export const metadata: Metadata = {
   creator: site.name,
 };
 
-// Person + WebSite structured data, generated from the content file.
-const personId = absoluteUrl("/#person");
-const structuredData = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      "@id": personId,
-      name: site.name,
-      url: site.url,
-      jobTitle: site.jobTitle,
-      description: site.pages.home.description,
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: site.location.city,
-        addressCountry: site.location.countryCode,
-      },
-      worksFor: site.organizations.map((org) => ({
-        "@id": `${org.url}/#organization`,
-      })),
-      sameAs: [site.links.linkedin, site.links.instagram],
-      award: site.about.recognition,
-      knowsAbout: site.knowsAbout,
-    },
-    ...site.organizations.map((org) => ({
-      "@type": "Organization",
-      "@id": `${org.url}/#organization`,
-      name: org.name,
-      url: org.url,
-      founder: { "@id": personId },
-    })),
-    {
-      "@type": "WebSite",
-      "@id": absoluteUrl("/#website"),
-      name: site.name,
-      url: site.url,
-      inLanguage: "en",
-      author: { "@id": personId },
-      publisher: { "@id": personId },
-    },
-  ],
-};
-
 // Without JavaScript nothing scroll reveals, so show every animated element in
 // its final state. Crawlers get the same text either way: it is all in the HTML.
 const noscriptCss = [
@@ -104,7 +62,8 @@ export default function RootLayout({
     >
       <body className="min-h-full">
         <script dangerouslySetInnerHTML={{ __html: noFlashScript }} />
-        <JsonLd data={structuredData} />
+        {/* Person, Organizations and WebSite, shared by every page. */}
+        <JsonLd data={sharedGraph} />
         <noscript>
           <style>{noscriptCss}</style>
         </noscript>

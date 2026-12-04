@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties } from "react";
+import { Fragment, useEffect, useRef, type CSSProperties } from "react";
 import { site } from "@/content/site";
 
 // lucide-react dropped brand/logo icons (Instagram, LinkedIn, …) for trademark
@@ -84,11 +84,16 @@ export default function About() {
 
       <h2 className="about-headline">
         {about.headline.map((line, i) => (
-          <span className="tl-mask" key={i}>
-            <span className="tl-line" style={d(i * 0.09)}>
-              {line}
+          // The space keeps extracted text readable; it renders nothing
+          // between the block level lines.
+          <Fragment key={i}>
+            {i > 0 && " "}
+            <span className="tl-mask">
+              <span className="tl-line" style={d(i * 0.09)}>
+                {line}
+              </span>
             </span>
-          </span>
+          </Fragment>
         ))}
       </h2>
 

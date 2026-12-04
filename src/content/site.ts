@@ -18,6 +18,12 @@ export type SiteLink = { label: string; href: string };
 export type Chapter = {
   index: string;
   lines: string[];
+  /**
+   * The lines spell one name split across lines (BackingNordics): no space
+   * goes between them, so the heading text reads as the single name. Write the
+   * lines in normal casing; CSS uppercases them.
+   */
+  joinLines?: boolean;
   desc: string;
   /** Optional proof line, rendered under the description. */
   proof?: string;
@@ -51,7 +57,14 @@ export type Build = {
 
 export type BuildGroup = { label: string; builds: Build[] };
 
-export type Book = { title: string; author: string; desc: string };
+export type Book = {
+  title: string;
+  /** As shown on the page, may be shortened ("Willink & Babin"). */
+  author: string;
+  desc: string;
+  /** Full author names for structured data, when `author` is shortened. */
+  authors?: string[];
+};
 
 export type PageMeta = {
   path: string;
@@ -94,7 +107,15 @@ export const site = {
   summary:
     "Oskar Tang is a 21 year old founder in Stockholm, Sweden. He started building at 17 (websites, automations, and his own versions of the software companies kept trying to sell him), generated over 10M SEK in sales, and founded Sthlmactive at 20. He now builds BackingNordics, an AI procurement department for European SMEs, and runs it as a one person enterprise: AI agents handle outbound, inbound, knowledge and goals, and he makes the calls.",
 
-  knowsAbout: ["AI agents", "Procurement", "Go to market", "Building with AI"],
+  knowsAbout: [
+    "AI agents",
+    "Agentic systems",
+    "One person enterprises",
+    "Procurement",
+    "Go to market",
+    "Sales",
+    "Building with AI",
+  ],
 
   links: {
     booking: BOOKING_URL,
@@ -105,6 +126,7 @@ export const site = {
   organizations: [
     { name: "BackingNordics", url: "https://backingnordics.com" },
     { name: "Sthlmactive", url: "https://sthlmactive.com" },
+    { name: "Cohortz", url: "https://www.cohortz.dev" },
   ],
 
   nav: [
@@ -153,7 +175,7 @@ export const site = {
   pages: {
     home: {
       path: "/",
-      title: "Oskar Tang",
+      title: "Oskar Tang · Founder building one person enterprises",
       description:
         "On my way to enabling one person enterprises. Designing the agentic systems that let one person run an entire enterprise.",
       ogHeadline: "On my way to enabling one person enterprises.",
@@ -200,7 +222,8 @@ export const site = {
   chapters: list<Chapter>([
     {
       index: "01 · 2026 → now",
-      lines: ["BACKING", "NORDICS"],
+      lines: ["Backing", "Nordics"],
+      joinLines: true,
       desc: "An AI procurement department for European SMEs. Making enterprise advantages available without being an enterprise.",
       status: "Live in production",
       year: "2026",
@@ -674,10 +697,10 @@ export const site = {
       { title: "Zero to One", author: "Peter Thiel", desc: "Why building something new beats copying what already works." },
       { title: "$100M Offers", author: "Alex Hormozi", desc: "How to build offers people can't say no to." },
       { title: "The Cold Start Problem", author: "Andrew Chen", desc: "How network effect products get off the ground and scale." },
-      { title: "The Dichotomy of Leadership", author: "Willink & Babin", desc: "Balancing the opposing forces of leading well." },
+      { title: "The Dichotomy of Leadership", author: "Willink & Babin", authors: ["Jocko Willink", "Leif Babin"], desc: "Balancing the opposing forces of leading well." },
       { title: "Meditations", author: "Marcus Aurelius", desc: "A Roman emperor's private notes on staying grounded." },
       { title: "Never Split the Difference", author: "Chris Voss", desc: "An FBI negotiator's playbook for getting to yes." },
-      { title: "The Courage to Be Disliked", author: "Kishimi & Koga", desc: "Letting go of approval to live on your own terms." },
+      { title: "The Courage to Be Disliked", author: "Kishimi & Koga", authors: ["Ichiro Kishimi", "Fumitake Koga"], desc: "Letting go of approval to live on your own terms." },
       { title: "Thinking, Fast and Slow", author: "Daniel Kahneman", desc: "The two ways your mind thinks, and where it fools you." },
       { title: "Think and Grow Rich", author: "Napoleon Hill", desc: "The mindset behind building wealth." },
       { title: "Rich Dad Poor Dad", author: "Robert Kiyosaki", desc: "Thinking about money like an investor, not an employee." },
@@ -685,7 +708,7 @@ export const site = {
       { title: "Atomic Habits", author: "James Clear", desc: "Small habits that compound into big change." },
       { title: "How to Win Friends and Influence People", author: "Dale Carnegie", desc: "How to connect with and win over people." },
       { title: "Read People Like a Book", author: "Patrick King", desc: "Reading what people really think and feel." },
-      { title: "Attached", author: "Levine & Heller", desc: "Why we bond the way we do in relationships." },
+      { title: "Attached", author: "Levine & Heller", authors: ["Amir Levine", "Rachel Heller"], desc: "Why we bond the way we do in relationships." },
       { title: "$100M Leads", author: "Alex Hormozi", desc: "Getting a steady flow of interested buyers." },
       { title: "$100M Money Models", author: "Alex Hormozi", desc: "Pricing that funds your own growth." },
       { title: "Can't Hurt Me", author: "David Goggins", desc: "Pushing past your limits through discipline." },
@@ -697,9 +720,9 @@ export const site = {
       { title: "Profit First", author: "Mike Michalowicz", desc: "Taking profit off the top, every time." },
       { title: "The Millionaire Fastlane", author: "MJ DeMarco", desc: 'Building wealth fast, not "someday."' },
       { title: "Thinking in Systems", author: "Donella Meadows", desc: "Seeing the systems that shape everything." },
-      { title: "The New Model of Selling", author: "Miner & Acuff", desc: "Selling by asking, not pushing." },
+      { title: "The New Model of Selling", author: "Miner & Acuff", authors: ["Jeremy Miner", "Jerry Acuff"], desc: "Selling by asking, not pushing." },
       { title: "The Richest Man in Babylon", author: "George S. Clason", desc: "Timeless money lessons in simple parables." },
-      { title: "The Millionaire Next Door", author: "Stanley & Danko", desc: "The quiet habits of the truly wealthy." },
+      { title: "The Millionaire Next Door", author: "Stanley & Danko", authors: ["Thomas J. Stanley", "William D. Danko"], desc: "The quiet habits of the truly wealthy." },
     ]),
   },
 };

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties } from "react";
+import { Fragment, useEffect, useRef, type CSSProperties } from "react";
 import Image from "next/image";
 import { site } from "@/content/site";
 
@@ -460,7 +460,13 @@ export default function AgentOrbit() {
   return (
     <div ref={layerRef} className="agent-orbit" aria-hidden="true">
       <div ref={aboveRef} className="orbit-words" style={TEXT_ANCHOR}>
-        {orbit.above.map((text, k) => word(text, k))}
+        {orbit.above.map((text, k) => (
+          // The space keeps extracted text readable; the flex column drops it.
+          <Fragment key={k}>
+            {k > 0 && " "}
+            {word(text, k)}
+          </Fragment>
+        ))}
       </div>
       <span ref={bylineRef} className="orbit-byline" style={TEXT_ANCHOR}>
         {orbit.byline}
