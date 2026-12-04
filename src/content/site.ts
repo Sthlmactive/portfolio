@@ -100,6 +100,12 @@ export type AgentCompany = {
 
 const BOOKING_URL = "https://book.oskartang.com";
 
+/** Sthlmactive today, shared by its Story chapter and its Ventures entry. */
+const STHLMACTIVE_NOW = {
+  desc: "An experiment: the first professional network and education platform run entirely by AI.",
+  proof: "Preparing the world for AGI.",
+};
+
 /** Types a list against its declared item type (full checking, no literal unions). */
 const list = <T,>(items: T[]): T[] => items;
 
@@ -244,8 +250,8 @@ export const site = {
     {
       index: "02 · 2026 → now",
       lines: ["Sthlmactive"],
-      desc: "An experiment: the first professional network and education platform run entirely by AI.",
-      proof: "Preparing the world for AGI.",
+      desc: STHLMACTIVE_NOW.desc,
+      proof: STHLMACTIVE_NOW.proof,
       status: "Live",
       year: "2026",
       links: [
@@ -540,8 +546,7 @@ export const site = {
           {
             name: "Sthlmactive",
             teaser: "The network for the next generation of AI builders.",
-            description:
-              "A professional network run by an AI CEO. It reviews applications, plans growth and makes the content, and I make the final calls.",
+            description: `${STHLMACTIVE_NOW.desc} ${STHLMACTIVE_NOW.proof}`,
             stack: ["NEXT.JS", "TAILWIND", "SUPABASE"],
             year: "2024",
             status: "LIVE",
