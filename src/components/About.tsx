@@ -82,27 +82,31 @@ export default function About() {
         {about.eyebrow}
       </p>
 
-      <h2 className="about-headline">
-        {about.headline.map((line, i) => (
-          // The space keeps extracted text readable; it renders nothing
-          // between the block level lines.
-          <Fragment key={i}>
-            {i > 0 && " "}
-            <span className="tl-mask">
-              <span className="tl-line" style={d(i * 0.09)}>
-                {line}
+      {/* The lede sizes to the headline, so the body text runs to the same
+          width as "FROM STOCKHOLM." and shares its left edge. */}
+      <div className="about-lede">
+        <h2 className="about-headline">
+          {about.headline.map((line, i) => (
+            // The space keeps extracted text readable; it renders nothing
+            // between the block level lines.
+            <Fragment key={i}>
+              {i > 0 && " "}
+              <span className="tl-mask">
+                <span className="tl-line" style={d(i * 0.09)}>
+                  {line}
+                </span>
               </span>
-            </span>
-          </Fragment>
-        ))}
-      </h2>
+            </Fragment>
+          ))}
+        </h2>
 
-      <div className="about-body">
-        {about.paragraphs.map((p, i) => (
-          <p className="about-p reveal" key={i} style={d(0.32 + i * 0.12)}>
-            {p}
-          </p>
-        ))}
+        <div className="about-body">
+          {about.paragraphs.map((p, i) => (
+            <p className="about-p reveal" key={i} style={d(0.32 + i * 0.12)}>
+              {p}
+            </p>
+          ))}
+        </div>
       </div>
 
       <div className="about-stack reveal" style={d(0.56)}>

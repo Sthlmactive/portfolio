@@ -799,11 +799,24 @@ body {
   color: var(--bone);
 }
 
+/* Headline + body. Shrink-wraps to the headline's longest line, so the body
+   text column shares the headline's left edge and runs to its width. The gap
+   matches .about's own so spacing around the headline is unchanged. */
+.about-lede {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 3vw, 32px);
+  width: fit-content;
+  max-width: 100%;
+}
+
 .about-body {
   display: flex;
   flex-direction: column;
   gap: clamp(14px, 1.5vw, 20px);
-  max-width: 46ch;
+  /* Contribute no width of its own to .about-lede, so the headline alone sets
+     the column width and the paragraphs wrap within it. */
+  contain: inline-size;
 }
 
 .about-p {
@@ -1049,6 +1062,11 @@ body {
      so give the last rows extra room to scroll fully above it. */
   .about {
     padding-bottom: calc(var(--island-clearance) + 32px);
+  }
+
+  /* Mobile: body text runs the full width inside the side padding. */
+  .about-lede {
+    width: auto;
   }
 
   /* Tune display type so the longest tokens (STHLMACTIVE, SOFTWARE) fit

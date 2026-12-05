@@ -288,8 +288,10 @@ export const site = {
     eyebrow: "About",
     headline: ["Building,", "from Stockholm."],
     paragraphs: [
-      "I'm 21. I started building at 17: websites, automations, and my own versions of the software companies kept trying to sell me. In sales I generated over 10M SEK and learned how much companies overpay along the way. At 20 I founded Sthlmactive and handled its software procurement myself. Everywhere I looked, the same problem: companies overpaying for software, with no one on their side.",
-      "So I built BackingNordics to fix it. I run it as a one person enterprise: AI agents handle outbound, inbound, knowledge and goals, and I make the calls.",
+      "I'm 21. I started building at 17: websites, automations, and my own versions of YC startups. After high school I took a corporate sales job to learn how to actually sell the software I was building. By 20 I had generated over 10M SEK in sales.",
+      "That same year I founded Sthlmactive. I kept seeing SMEs pay different prices for the same software, and lose every negotiation because they had no leverage. So the first version of Sthlmactive brought together hundreds of Swedish SMEs and used the group's combined buying power to negotiate better prices for all of them.",
+      "The more companies I worked with, the more I saw a bigger problem. Even midsized companies with 100+ employees had no structure around pricing and procurement. That went for new purchases and for everything they were already paying for. They had no clear systems, because there was never budget for a procurement team. That's why I started BackingNordics. It gives midsized companies an AI procurement hire, so they get a procurement team without paying for one.",
+      "Helping companies find and buy the right software taught me how software gets built, one feature at a time. I started reverse engineering products and adding an agent layer on top of them. The more I built, the clearer it became that software could be run by AI agents and deliver the outcome with minimal human work. That's how I run BackingNordics today. AI agents handle outbound, inbound, knowledge and goals, and I make the calls. In my extra time I'm building Sthlmactive v2, an experiment in agent systems that let one person run a whole enterprise.",
     ],
     stackLabel: "Stack for building",
     stack: [
